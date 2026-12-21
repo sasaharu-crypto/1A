@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月末の時給計算</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#fff; --ink:#1f2937; --sub:#6b7280; --line:#e5e7eb;
+    --main:#2563eb; --main-soft:#eff4ff; --up:#059669; --down:#dc2626; --warn:#b45309;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+    font-size:16px;line-height:1.6}
+  .wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+  h1{font-size:1.4rem;margin:4px 0 4px}
+  .lead{color:var(--sub);margin:0 0 16px;font-size:.92rem}
+  .notice{display:none;background:#fff7ed;border:1px solid #fed7aa;color:var(--warn);
+    padding:8px 12px;border-radius:8px;margin-bottom:14px;font-size:.9rem}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:720px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .card h2{font-size:1.05rem;margin:0 0 12px}
+  label{display:block;font-weight:600;font-size:.92rem;margin:12px 0 4px}
+  label small{font-weight:400;color:var(--sub)}
+  .field{display:flex;align-items:center;gap:6px}
+  input{width:100%;font-size:1.05rem;padding:10px 12px;border:1px solid #cfd5dd;border-radius:8px;background:#fff;color:var(--ink)}
+  input:focus{outline:2px solid var(--main);border-color:transparent}
+  .unit{color:var(--sub);white-space:nowrap;min-width:2.5em}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chip{border:1px solid #cfd5dd;background:#fff;border-radius:999px;padding:4px 12px;font-size:.85rem;cursor:pointer;color:var(--ink)}
+  .chip:hover{background:var(--main-soft);border-color:var(--main)}
+  details{margin-top:14px;border-top:1px dashed var(--line);padding-top:8px}
+  summary{cursor:pointer;color:var(--main);font-size:.92rem}
+  .result-main{background:var(--main-soft);border-radius:12px;padding:16px;text-align:center}
+  .result-main .cap{color:var(--sub);font-size:.88rem}
+  .result-main .big{font-size:2.6rem;font-weight:800;color:var(--main);line-height:1.2;letter-spacing:.01em}
+  .result-main .big span{font-size:1.1rem;font-weight:600;margin-left:2px}
+  .diff{font-size:.9rem;margin-top:4px;min-height:1.4em}
+  .up{color:var(--up)} .down{color:var(--down)}
+  .rows{margin-top:12px}
+  .row{display:flex;justify-content:space-between;padding:8px 2px;border-bottom:1px solid var(--line);font-size:.95rem}
+  .row b{font-variant-numeric:tabular-nums}
+  .row .k{color:var(--sub)}
+  .btns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  button.main{flex:1;background:var(--main);color:#fff;border:0;border-radius:10px;padding:12px;font-size:1rem;font-weight:700;cursor:pointer}
+  button.main:hover{opacity:.92}
+  button.ghost{background:#fff;border:1px solid #cfd5dd;border-radius:10px;padding:12px 14px;font-size:.95rem;cursor:pointer;color:var(--ink)}
+  .msg{font-size:.88rem;color:var(--up);min-height:1.3em;margin-top:6px}
+  .history{margin-top:16px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+  @media (max-width:520px){.stats{grid-template-columns:1fr 1fr}}
+  .stat{background:var(--bg);border-radius:10px;padding:10px;text-align:center}
+  .stat .k{font-size:.8rem;color:var(--sub)}
+  .stat .v{font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums}
+  .chart{display:flex;align-items:flex-end;gap:6px;height:170px;padding:8px 4px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+  .bar{flex:1;min-width:34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+  .bar .val{font-size:.72rem;color:var(--sub);white-space:nowrap}
+  .bar .b{width:70%;background:var(--main);border-radius:6px 6px 0 0;min-height:3px}
+  .bar.latest .b{background:#1e40af}
+  .bar .m{font-size:.72rem;color:var(--sub);margin-top:4px;white-space:nowrap}
+  .table-wrap{overflow-x:auto;margin-top:14px}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:560px}
+  th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  th{color:var(--sub);font-weight:600;font-size:.82rem}
+  th:first-child,td:first-child{text-align:left}
+  tr.clickable{cursor:pointer}
+  tr.clickable:hover{background:var(--main-soft)}
+  td .del{border:1px solid #f1c4c4;background:#fff;color:var(--down);border-radius:6px;padding:3px 8px;font-size:.8rem;cursor:pointer}
+  td .del.armed{background:var(--down);color:#fff;border-color:var(--down)}
+  .empty{color:var(--sub);text-align:center;padding:20px 0;font-size:.92rem}
+  .hint{color:var(--sub);font-size:.8rem;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>月末の時給計算</h1>
+  <p class="lead">手取りと働いた時間から「本当の時給」を出して、月ごとの労働生産性を記録します。</p>
+  <div class="notice" id="notice">この画面では保存できません（記録はページを閉じると消えます）。</div>
+
+  <div class="grid">
+    <!-- 入力 -->
+    <div class="card">
+      <h2>今月の数字を入れる</h2>
+
+      <label for="month">対象の月</label>
+      <input type="month" id="month">
+
+      <label for="takeHome">手取り月額</label>
+      <div class="field"><input type="number" id="takeHome" inputmode="numeric" min="0" step="1000" value="200000"><span class="unit">円</span></div>
+      <div class="chips" data-target="takeHome">
+        <button class="chip" data-add="-10000">−1万</button>
+        <button class="chip" data-add="-1000">−千</button>
+        <button class="chip" data-add="1000">＋千</button>
+        <button class="chip" data-add="10000">＋1万</button>
+      </div>
+
+      <label for="hours">1日の労働時間 <small>（休憩は除く）</small></label>
+      <div class="field"><input type="number" id="hours" inputmode="decimal" min="0" max="24" step="0.25" value="8"><span class="unit">時間</span></div>
+      <div class="chips" data-target="hours">
+        <button class="chip" data-set="7">7</button>
+        <button class="chip" data-set="7.5">7.5</button>
+        <button class="chip" data-set="8">8</button>
+        <button class="chip" data-set="9">9</button>
+        <button class="chip" data-set="10">10</button>
+      </div>
+
+      <label for="days">出勤日数</label>
+      <div class="field"><input type="number" id="days" inputmode="numeric" min="0" max="31" step="1" value="20"><span class="unit">日</span></div>
+      <div class="chips" data-target="days">
+        <button class="chip" data-set="19">19</button>
+        <button class="chip" data-set="20">20</button>
+        <button class="chip" data-set="21">21</button>
+        <button class="chip" data-set="22">22</button>
+        <button class="chip" data-set="23">23</button>
+      </div>
+
+      <details id="more">
+        <summary>もっと細かく（残業・通勤・額面）</summary>
+        <label for="overtime">月の残業時間の合計 <small>（任意）</small></label>
+        <div class="field"><input type="number" id="overtime" inputmode="decimal" min="0" step="0.5" value="0"><span class="unit">時間</span></div>
+
+        <label for="commute">1日の通勤時間（往復） <small>（任意）</small></label>
+        <div class="field"><input type="number" id="commute" inputmode="numeric" min="0" step="5" value="0"><span class="unit">分</span></div>
+
+        <label for="gross">額面（総支給額） <small>（任意）</small></label>
+        <div class="field"><input type="number" id="gross" inputmode="numeric" min="0" step="1000" value=""><span class="unit">円</span></div>
+        <p class="hint">通勤時間を入れると「通勤も含めた実質時給」も出ます。</p>
+      </details>
+    </div>
+
+    <!-- 結果 -->
+    <div class="card">
+      <h2>計算結果</h2>
+      <div class="result-main">
+        <div class="cap">手取りベースの時給</div>
+        <div class="big" id="rHourly">—<span>円</span></div>
+        <div class="diff" id="rDiff"></div>
+      </div>
+      <div class="rows">
+        <div class="row"><span class="k">月の総労働時間</span><b id="rTotal">—</b></div>
+        <div class="row"><span class="k">日給（手取り）</span><b id="rDaily">—</b></div>
+        <div class="row" id="rowCommute"><span class="k">通勤込みの実質時給</span><b id="rCommute">—</b></div>
+        <div class="row" id="rowGross"><span class="k">額面の時給</span><b id="rGross">—</b></div>
+        <div class="row"><span class="k">1分あたり</span><b id="rMinute">—</b></div>
+      </div>
+      <div class="btns">
+        <button class="main" id="saveBtn">この月を記録する</button>
+        <button class="ghost" id="resetBtn">入力を戻す</button>
+      </div>
+      <div class="msg" id="msg"></div>
+    </div>
+  </div>
+
+  <!-- 履歴 -->
+  <div class="card history">
+    <h2>月ごとの推移</h2>
+    <div class="stats">
+      <div class="stat"><div class="k">記録した月数</div><div class="v" id="sCount">0</div></div>
+      <div class="stat"><div class="k">平均の時給</div><div class="v" id="sAvg">—</div></div>
+      <div class="stat"><div class="k">最高の時給</div><div class="v" id="sMax">—</div></div>
+    </div>
+    <div id="chartArea"></div>
+    <div class="table-wrap" id="tableArea"></div>
+    <p class="hint">行を押すとその月の数字を上の入力欄に呼び出せます。同じ月を記録し直すと上書きされます。</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  const KEY = 'jikyu-calc-records-v1';
+  const $ = id => document.getElementById(id);
+  const ids = ['month','takeHome','hours','days','overtime','commute','gross'];
+  const DEFAULTS = {takeHome:200000,hours:8,days:20,overtime:0,commute:0,gross:''};
+
+  let records = [];
+  let canSave = true;
+
+  // ---------- 保存まわり ----------
+  function load(){
+    try{
+      const raw = localStorage.getItem(KEY);
+      records = raw ? JSON.parse(raw) : [];
+      if(!Array.isArray(records)) records = [];
+    }catch(e){
+      canSave = false; records = [];
+      $('notice').style.display = 'block';
+    }
+  }
+  function persist(){
+    if(!canSave) return;
+    try{ localStorage.setItem(KEY, JSON.stringify(records)); }
+    catch(e){ canSave = false; $('notice').style.display = 'block'; }
+  }
+
+  // ---------- 書式 ----------
+  const yen = n => Math.round(n).toLocaleString('ja-JP') + '円';
+  const yen1 = n => (Math.round(n*10)/10).toLocaleString('ja-JP',{minimumFractionDigits:1,maximumFractionDigits:1}) + '円';
+  const hrs = n => (Math.round(n*100)/100).toLocaleString('ja-JP') + '時間';
+  const monthLabel = m => { if(!m) return '—'; const [y,mo] = m.split('-'); return y + '年' + Number(mo) + '月'; };
+  const shortMonth = m => { const [y,mo] = m.split('-'); return y.slice(2) + '/' + Number(mo); };
+  const num = id => { const v = parseFloat($(id).value); return isNaN(v) ? 0 : v; };
+
+  function thisMonth(){
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0');
+  }
+
+  // ---------- 計算 ----------
+  function calc(){
+    const takeHome = num('takeHome'), hours = num('hours'), days = num('days');
+    const overtime = num('overtime'), commute = num('commute'), gross = num('gross');
+    const total = hours*days + overtime;
+    const ok = takeHome > 0 && total > 0;
+    return {
+      month: $('month').value, takeHome, hours, days, overtime, commute, gross,
+      total, ok,
+      hourly: ok ? takeHome/total : 0,
+      daily: (takeHome>0 && days>0) ? takeHome/days : 0,
+      commuteHourly: ok && commute>0 ? takeHome/(total + commute/60*days) : 0,
+      grossHourly: gross>0 && total>0 ? gross/total : 0
+    };
+  }
+
+  function prevRecord(month){
+    const before = records.filter(r => r.month < month).sort((a,b)=> b.month.localeCompare(a.month));
+    return before[0] || null;
+  }
+
+  function render(){
+    const r = calc();
+    if(r.ok){
+      $('rHourly').innerHTML = Math.round(r.hourly).toLocaleString('ja-JP') + '<span>円</span>';
+      $('rTotal').textContent = hrs(r.total);
+      $('rDaily').textContent = r.daily ? yen(r.daily) : '—';
+      $('rMinute').textContent = yen1(r.hourly/60);
+    }else{
+      $('rHourly').innerHTML = '—<span>円</span>';
+      $('rTotal').textContent = r.total>0 ? hrs(r.total) : '—';
+      $('rDaily').textContent = r.daily ? yen(r.daily) : '—';
+      $('rMinute').textContent = '—';
+    }
+    $('rowCommute').style.display = r.commute>0 ? 'flex' : 'none';
+    $('rCommute').textContent = r.commuteHourly ? yen(r.commuteHourly) : '—';
+    $('rowGross').style.display = r.gross>0 ? 'flex' : 'none';
+    $('rGross').textContent = r.grossHourly ? yen(r.grossHourly) : '—';
+
+    // 前月比
+    const prev = r.ok && r.month ? prevRecord(r.month) : null;
+    const d = $('rDiff');
+    if(prev && prev.hourly){
+      const diff = r.hourly - prev.hourly;
+      const pct = diff / prev.hourly * 100;
+      const sign = diff >= 0 ? '＋' : '−';
+      d.className = 'diff ' + (diff >= 0 ? 'up' : 'down');
+      d.textContent = monthLabel(prev.month) + 'より ' + sign + Math.abs(Math.round(diff)).toLocaleString('ja-JP') + '円（' + sign + Math.abs(pct).toFixed(1) + '%）';
+    }else{
+      d.className = 'diff';
+      d.textContent = r.ok ? '' : '手取り・時間・日数を入れてください';
+    }
+  }
+
+  // ---------- 履歴表示 ----------
+  function renderHistory(){
+    const sorted = records.slice().sort((a,b)=> a.month.localeCompare(b.month));
+    $('sCount').textContent = sorted.length;
+    if(sorted.length){
+      const avg = sorted.reduce((s,r)=> s + r.hourly, 0) / sorted.length;
+      const max = sorted.reduce((m,r)=> r.hourly > m.hourly ? r : m, sorted[0]);
+      $('sAvg').textContent = yen(avg);
+      $('sMax').textContent = yen(max.hourly);
+    }else{
+      $('sAvg').textContent = '—'; $('sMax').textContent = '—';
+    }
+
+    // グラフ（直近12か月）
+    const chart = $('chartArea');
+    if(!sorted.length){
+      chart.innerHTML = '<div class="empty">まだ記録がありません。計算したら「この月を記録する」を押してください。</div>';
+      $('tableArea').innerHTML = '';
+      return;
+    }
+    const last = sorted.slice(-12);
+    const top = Math.max(...last.map(r=>r.hourly)) || 1;
+    chart.innerHTML = '<div class="chart">' + last.map((r,i)=>{
+      const h = Math.max(3, r.hourly/top*120);
+      return '<div class="bar' + (i===last.length-1?' latest':'') + '">' +
+        '<div class="val">' + Math.round(r.hourly).toLocaleString('ja-JP') + '</div>' +
+        '<div class="b" style="height:' + h + 'px"></div>' +
+        '<div class="m">' + shortMonth(r.month) + '</div></div>';
+    }).join('') + '</div>';
+
+    // 表（新しい順）
+    const desc = sorted.slice().reverse();
+    let html = '<table><thead><tr><th>月</th><th>手取り</th><th>時間/日</th><th>日数</th><th>残業</th><th>総時間</th><th>時給</th><th>前月比</th><th></th></tr></thead><tbody>';
+    desc.forEach((r, i) => {
+      const prev = desc[i+1];
+      let diffCell = '—';
+      if(prev && prev.hourly){
+        const diff = r.hourly - prev.hourly;
+        diffCell = '<span class="' + (diff>=0?'up':'down') + '">' + (diff>=0?'＋':'−') + Math.abs(Math.round(diff)).toLocaleString('ja-JP') + '</span>';
+      }
+      html += '<tr class="clickable" data-month="' + r.month + '">' +
+        '<td>' + monthLabel(r.month) + '</td>' +
+        '<td>' + yen(r.takeHome) + '</td>' +
+        '<td>' + r.hours + '</td>' +
+        '<td>' + r.days + '</td>' +
+        '<td>' + (r.overtime || 0) + '</td>' +
+        '<td>' + (Math.round(r.total*100)/100) + '</td>' +
+        '<td><b>' + yen(r.hourly) + '</b></td>' +
+        '<td>' + diffCell + '</td>' +
+        '<td><button class="del" data-del="' + r.month + '">削除</button></td></tr>';
+    });
+    html += '</tbody></table>';
+    $('tableArea').innerHTML = html;
+  }
+
+  // ---------- 操作 ----------
+  function flash(text){
+    const m = $('msg'); m.textContent = text;
+    clearTimeout(flash.t); flash.t = setTimeout(()=> m.textContent = '', 3000);
+  }
+
+  $('saveBtn').addEventListener('click', () => {
+    const r = calc();
+    if(!r.month){ flash('対象の月を選んでください'); return; }
+    if(!r.ok){ flash('手取り・時間・日数を入れてください'); return; }
+    const rec = {
+      month:r.month, takeHome:r.takeHome, hours:r.hours, days:r.days,
+      overtime:r.overtime, commute:r.commute, gross:r.gross,
+      total:r.total, hourly:r.hourly
+    };
+    const idx = records.findIndex(x => x.month === r.month);
+    const overwrite = idx >= 0;
+    if(overwrite) records[idx] = rec; else records.push(rec);
+    persist();
+    renderHistory(); render();
+    flash(monthLabel(r.month) + 'を' + (overwrite ? '上書きしました' : '記録しました') + (canSave ? '' : '（保存はされません）'));
+  });
+
+  $('resetBtn').addEventListener('click', () => {
+    Object.keys(DEFAULTS).forEach(k => $(k).value = DEFAULTS[k]);
+    $('month').value = thisMonth();
+    render();
+  });
+
+  // チップ（数値の加減・指定）
+  document.querySelectorAll('.chips').forEach(group => {
+    const target = $(group.dataset.target);
+    group.addEventListener('click', e => {
+      const b = e.target.closest('.chip'); if(!b) return;
+      e.preventDefault();
+      if(b.dataset.set !== undefined) target.value = b.dataset.set;
+      if(b.dataset.add !== undefined) target.value = Math.max(0, (parseFloat(target.value)||0) + Number(b.dataset.add));
+      render();
+    });
+  });
+
+  ids.forEach(id => $(id).addEventListener('input', render));
+
+  // 表：呼び出し・削除（2回押しで削除）
+  $('tableArea').addEventListener('click', e => {
+    const del = e.target.closest('.del');
+    if(del){
+      e.stopPropagation();
+      if(!del.classList.contains('armed')){
+        del.classList.add('armed'); del.textContent = 'もう一度で削除';
+        setTimeout(()=>{ if(del.isConnected){ del.classList.remove('armed'); del.textContent = '削除'; } }, 3000);
+        return;
+      }
+      records = records.filter(r => r.month !== del.dataset.del);
+      persist(); renderHistory(); render();
+      flash(monthLabel(del.dataset.del) + 'の記録を削除しました');
+      return;
+    }
+    const row = e.target.closest('tr.clickable');
+    if(row){
+      const r = records.find(x => x.month === row.dataset.month); if(!r) return;
+      $('month').value = r.month; $('takeHome').value = r.takeHome;
+      $('hours').value = r.hours; $('days').value = r.days;
+      $('overtime').value = r.overtime || 0; $('commute').value = r.commute || 0;
+      $('gross').value = r.gross || '';
+      if((r.overtime||0) > 0 || (r.commute||0) > 0 || (r.gross||0) > 0) $('more').open = true;
+      render();
+      window.scrollTo({top:0, behavior:'smooth'});
+      flash(monthLabel(r.month) + 'を呼び出しました');
+    }
+  });
+
+  // ---------- 起動 ----------
+  load();
+  $('month').value = thisMonth();
+  renderHistory();
+  render();
+})();
+</script>
+</body>
+</html>
