@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja">
-<head>
+<html lang="ja"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CareerLog 記録アプリ</title>
@@ -41,8 +40,10 @@ main{padding-top:18px;padding-bottom:60px}
 .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
 .card h2{font-size:18px}
 .card h3{font-size:16px;margin:14px 0 8px}
+.card.src{border:2px solid #a5b4fc;background:#fbfbff}
 .head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .btn{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--sub);line-height:1.4}
+a.btn{display:inline-block;text-decoration:none}
 .btn:hover{background:#f1f5f9}
 .btn.pr{background:var(--acc);border-color:var(--acc);color:#fff}
 .btn.pr:hover{background:var(--acc2)}
@@ -60,6 +61,9 @@ main{padding-top:18px;padding-bottom:60px}
 input[type=text],input[type=date],input[type=number],input[type=search],textarea,select{width:100%;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:#fff;font-size:16px}
 textarea{resize:vertical;line-height:1.6}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px #c7d2fe}
+.srcbox{font-family:Consolas,Menlo,monospace;font-size:12px!important;height:220px;margin-top:10px;white-space:pre;background:#0f172a!important;color:#e2e8f0}
+.dlsteps{margin:8px 0 0;padding-left:22px;font-size:14px}
+.dlsteps li{margin-bottom:4px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .wk{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .wkb{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:10px 6px;font-size:14px;line-height:1.4}
@@ -136,6 +140,7 @@ details.play li{margin-bottom:4px}
  <div class="wrap top">
   <div class="brand"><div class="logo">CL</div><div><h1>CareerLog<small>記録アプリ</small></h1><div class="mu" id="tag"></div></div></div>
   <div class="acts">
+   <a class="btn pr" href="output.html" data-nav="output.html">📄 出力アプリへ →</a>
    <button class="btn" data-act="gloss">📖 用語辞書</button>
    <label class="sw"><input type="checkbox" id="internal"><span class="sl"></span><span class="swl">社内共有モード<small>評価・育成専用UI</small></span></label>
   </div>
@@ -159,6 +164,8 @@ details.play li{margin-bottom:4px}
 
 <script>
 'use strict';
+/* このアプリ自身のHTML（画面が作られる前の状態）を覚えておく */
+const APP_SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 /* ---------- 小道具 ---------- */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -167,7 +174,7 @@ const fmt=n=>String(Math.round(n*10)/10);
 const uid=()=>'L'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 function today(off=0){const d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function daysSince(s){const p=String(s).split('-').map(Number);const t=new Date(p[0],p[1]-1,p[2]);const n=new Date();n.setHours(0,0,0,0);return Math.round((n-t)/864e5);}
-let tT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),3400);}
+let tT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),4200);}
 
 /* ---------- マスタ ---------- */
 const WEEK={
@@ -233,7 +240,7 @@ const PLAY=[
 /* ---------- 状態と保存 ---------- */
 const KEY='careerlog_v1';let storageOK=true;
 let S={logs:[],set:{internal:false,view:'both',site:'station',lastBackup:''},cnt:{since:0,dis:0}};
-const UI={tab:1,wiz:false,w:{step:1,type:'1',action:'',reaction:'',wall:''},fc:'',q:'',nav:null,del:null,imp:'',reset:false,msg:null};
+const UI={tab:1,wiz:false,w:{step:1,type:'1',action:'',reaction:'',wall:''},fc:'',q:'',nav:null,del:null,imp:'',reset:false,msg:null,showSrc:false};
 function newDraft(){return {id:null,date:today(),weekType:'1',comps:['',''],issue:'',action:'',reaction:'',wall:'',invest:'',monthly:'',manual:false,from:''};}
 let draft=newDraft();
 function normalizeLog(r){
@@ -433,13 +440,13 @@ function transfer(compId,title,steps,week){
 /* ---------- タブ3：データ管理 ---------- */
 function backupJSON(){return JSON.stringify({app:'CareerLog',version:1,exportedAt:new Date().toISOString(),logs:S.logs},null,2);}
 function markBackup(){S.cnt.since=0;S.cnt.dis=0;S.set.lastBackup=new Date().toLocaleString('ja-JP');save();renderBanner();if(UI.tab===3)renderTab3();}
-function download(name,text){
- try{const url=URL.createObjectURL(new Blob([text],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('ダウンロードを開始しました（始まらない場合は「JSONをコピー」をお使いください）');return true;}
- catch(e){toast('この画面ではダウンロードできません。「JSONをコピー」をお使いください');return false;}
+function download(name,text,type){
+ try{const url=URL.createObjectURL(new Blob([text],{type:type||'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('ダウンロードを開始しました（始まらない場合は「コピー」をお使いください）');return true;}
+ catch(e){toast('この画面ではダウンロードできません。「コピー」をお使いください');return false;}
 }
 async function copyText(t){
  try{await navigator.clipboard.writeText(t);toast('コピーしました');return true;}
- catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}ta.remove();toast(ok?'コピーしました':'コピーできませんでした。表示欄の文字を選択してコピーしてください');return ok;}
+ catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}ta.remove();toast(ok?'コピーしました':'コピーできませんでした。「中身を表示」から自分でコピーしてください');return ok;}
 }
 function importData(text){
  let d;try{d=JSON.parse(text);}catch(e){UI.msg={t:'JSONとして読み取れませんでした。ファイルの中身をご確認ください。',c:'err'};return renderTab3();}
@@ -461,10 +468,25 @@ function demoLogs(){
   {id:'demo-05',date:today(-2),weekType:'4',comps:['C-02','C-06'],issue:'退会の多くに直前まで気づけていなかった',action:'退会予兆チェック（欠席2回連続・宿題未提出）を導入し、4週間の数字を確認',reaction:'予兆のあった家庭に先回り面談した結果、該当月の継続率が前年同月比で+5%。講師が欠席を自分から報告してくれるようになった',invest:2,monthly:2}
  ].map(l=>normalizeLog(Object.assign({createdAt:now,updatedAt:now},l)));
 }
+function srcCard(){
+ return `<section class="card src"><h2>🧩 このアプリのHTML（index.html）を保存する</h2>
+ <p class="mu" style="margin:6px 0 0">GitHubに上げるためのファイルを、ここから作れます。上から順に試して、できた方法でOKです。</p>
+ <ol class="dlsteps">
+  <li><b>「⬇️ index.html をダウンロード」</b>を押す → 保存されたファイルをそのままGitHubへ（いちばん確実）</li>
+  <li>うまくいかなければ<b>「📋 HTMLをまるごとコピー」</b>を押す → メモ帳に貼り付けて <code>index.html</code> という名前で保存</li>
+  <li>それでもダメなら<b>「👀 中身を表示」</b>→「全部選択」を押してから、Ctrl+C（Macは Cmd+C）でコピー</li>
+ </ol>
+ <div class="row" style="margin-top:10px"><button class="btn pr" data-act="srcDl">⬇️ index.html をダウンロード</button><button class="btn pr" data-act="srcCopy">📋 HTMLをまるごとコピー</button><button class="btn" data-act="srcShow">${UI.showSrc?'🙈 中身を隠す':'👀 中身を表示'}</button></div>
+ ${UI.showSrc?`<textarea class="srcbox" id="srcBox" readonly aria-label="このアプリのHTML">${esc(APP_SRC)}</textarea><div class="row" style="margin-top:8px"><button class="btn" data-act="srcSelect">全部選択</button><span class="mu">先頭が &lt;!DOCTYPE html&gt;、最後が &lt;/html&gt; になっていれば正しい中身です（全 ${APP_SRC.split('\n').length} 行）</span></div>`:''}
+ </section>`;
+}
 function renderTab3(){
  const m=UI.msg;
- $('#main').innerHTML=`<section class="card"><h2>💾 JSONバックアップ</h2>
- <p class="mu">ブラウザのデータを消すと記録も消えます。定期的にJSONで保存してください。このJSONは、次に使う「CareerLog 出力アプリ」でも読み込めます。</p>
+ $('#main').innerHTML=srcCard()+`<section class="card"><h2>📄 出力アプリへ</h2>
+ <p class="mu">${esc(L('記録をもとに、職務経歴書・評価シート・ポートフォリオ、求人票ギャップ診断、面接想定質問をつくります。同じ場所（同じGitHubのリポジトリ）に置いた出力アプリは、この記録を自動で読み込みます。'))}</p>
+ <a class="btn pr" href="output.html" data-nav="output.html">📄 出力アプリを開く →</a></section>
+ <section class="card"><h2>💾 JSONバックアップ</h2>
+ <p class="mu">ブラウザのデータを消すと記録も消えます。定期的にJSONで保存してください。出力アプリが自動で読み込めないときも、このJSONを使えます。</p>
  <div class="row"><span class="pill">記録 ${S.logs.length} 件</span><span class="pill ${S.cnt.since?'wa':'ok'}">前回バックアップ後の追加：${S.cnt.since} 件</span><span class="pill">前回：${esc(S.set.lastBackup||'まだありません')}</span></div>
  <div class="row" style="margin-top:12px"><button class="btn pr" data-act="backup">⬇️ JSONファイルとして保存</button><button class="btn" data-act="backupCopy">📋 JSONをコピー</button></div>
  <p class="mu">ダウンロードできない画面では「JSONをコピー」を使い、メモ帳などに貼り付けて「careerlog.json」という名前で保存してください。</p></section>
@@ -477,9 +499,7 @@ function renderTab3(){
  <section class="card"><h2>🧪 デモデータ・初期化</h2>
  <p class="mu">社内説明やお試し用に、複数拠点展開・GAS自動化・教習所連携・ROI数値・苦労した壁を含む架空のログ（4週間分・5件）を追加します。実在の人名・校名は含みません。</p>
  <div class="row"><button class="btn" data-act="demo">デモデータを読み込む</button>
- ${UI.reset?`<button class="btn dgs" data-act="resetDo">本当に全データを消す（元に戻せません）</button><button class="btn" data-act="resetNo">やめる</button>`:`<button class="btn dg" data-act="resetAsk">全データ初期化</button>`}</div></section>
- <section class="card"><h2>🤖 AIでの文章リライトについて</h2>
- <p class="mu" style="margin:0">この画面は外部と通信しないため、APIキーを使う機能はありません。職務経歴書などの文章づくりとAIリライト用のコピーは、次に作る「CareerLog 出力アプリ」で行います。</p></section>`;
+ ${UI.reset?`<button class="btn dgs" data-act="resetDo">本当に全データを消す（元に戻せません）</button><button class="btn" data-act="resetNo">やめる</button>`:`<button class="btn dg" data-act="resetAsk">全データ初期化</button>`}</div></section>`;
 }
 
 /* ---------- 用語辞書・モーダル ---------- */
@@ -530,9 +550,17 @@ const ACT={
  demo:()=>{let n=0;demoLogs().forEach(l=>{if(!S.logs.some(x=>x.id===l.id)){S.logs.push(l);n++;}});save();UI.msg={t:n?`デモデータを${n}件追加しました。「週次ログ入力」「空白分野ナビ」で確認できます。`:'デモデータはすでに読み込まれています。',c:'ok'};renderTab3();},
  resetAsk:()=>{UI.reset=true;renderTab3();},
  resetNo:()=>{UI.reset=false;renderTab3();},
- resetDo:()=>{S.logs=[];S.cnt={since:0,dis:0};save();draft=newDraft();UI.reset=false;UI.msg={t:'全データを初期化しました。',c:'ok'};renderBanner();renderTab3();}
+ resetDo:()=>{S.logs=[];S.cnt={since:0,dis:0};save();draft=newDraft();UI.reset=false;UI.msg={t:'全データを初期化しました。',c:'ok'};renderBanner();renderTab3();},
+ srcDl:()=>download('index.html',APP_SRC,'text/html'),
+ srcCopy:async()=>{if(await copyText(APP_SRC))toast('index.html の中身をコピーしました。メモ帳に貼り付けて「index.html」で保存してください');},
+ srcShow:()=>{UI.showSrc=!UI.showSrc;renderTab3();if(UI.showSrc)setTimeout(()=>{const b=$('#srcBox');if(b)b.scrollIntoView({block:'center'});},30);},
+ srcSelect:()=>{const b=$('#srcBox');if(!b)return;b.focus();b.select();let ok=false;try{ok=document.execCommand('copy');}catch(e){}toast(ok?'コピーしました。メモ帳に貼り付けてください':'全部選択しました。Ctrl+C（Macは Cmd+C）でコピーしてください');}
 };
+/* 埋め込み表示（確認画面など）の中ではページ移動せず、案内だけ出す */
+const inFrame=(()=>{try{return window.self!==window.top;}catch(e){return true;}})();
 document.addEventListener('click',e=>{
+ const nav=e.target.closest('[data-nav]');
+ if(nav){if(inFrame){e.preventDefault();toast('この確認画面では移動できません。GitHubに index.html（記録）と output.html（出力）を同じ場所に置くと、このボタンで出力アプリへ移動できます');}return;}
  const term=e.target.closest('.term');if(term){e.preventDefault();openDrawer(term.dataset.term);return;}
  const el=e.target.closest('[data-act]');if(!el||el.disabled)return;
  const f=ACT[el.dataset.act];if(f)f(el.dataset);
@@ -558,6 +586,4 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#drawerOv').clas
 load();
 renderAll();
 if(!storageOK)toast('この画面では保存できません。閉じる前に「データ管理」でJSONを保存してください');
-</script>
-</body>
-</html>
+</script></body></html>
