@@ -1,39 +1,369 @@
-CL
-CareerLog出力アプリ
-記録から職務経歴書・面接対策をつくる
-← 📝 記録アプリへ
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareerLog 出力アプリ</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f8fafc;--line:#e2e8f0;--line2:#cbd5e1;--tx:#0f172a;--sub:#334155;--mu:#64748b;--acc:#4f46e5;--acc2:#4338ca;--accw:#eef2ff;--ok:#047857;--okw:#ecfdf5;--wa:#92400e;--waw:#fffbeb;--dg:#b91c1c;--dgw:#fef2f2}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;font-size:16px;line-height:1.7}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{line-height:1.4;margin:0}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:6px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:42px;height:42px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700}
+.brand h1{font-size:20px}.brand h1 small{font-size:13px;color:var(--mu);font-weight:500;margin-left:6px}
+.acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.badge{background:var(--okw);color:var(--ok);border:1px solid #a7f3d0;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;margin:4px 0 8px;display:flex;flex-wrap:wrap;gap:8px}
+.badge .warn{color:var(--dg);background:var(--dgw);border:1px solid #fecaca;border-radius:8px;padding:0 8px}
+.viewrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-bottom:12px;font-size:13px;color:var(--mu)}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:#fff}
+.seg button{border:0;background:#fff;padding:7px 12px;font-size:14px;color:var(--sub);border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--acc);color:#fff;font-weight:600}
+.sw{display:flex;align-items:center;gap:8px;cursor:pointer}
+.sw input{position:absolute;opacity:0}
+.sl{width:44px;height:24px;border-radius:24px;background:var(--line2);position:relative;flex:none;transition:.2s}
+.sl:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+.sl{background:var(--acc)}
+.sw input:checked+.sl:after{left:23px}
+.sw input:focus-visible+.sl{outline:3px solid #a5b4fc}
+.swl{font-size:14px;font-weight:600;line-height:1.3}.swl small{display:block;font-weight:400;color:var(--mu);font-size:12px}
+nav{position:sticky;top:0;z-index:20;background:rgba(248,250,252,.97);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:2px;overflow-x:auto;padding-top:6px}
+.tabs button{border:0;background:none;padding:10px 14px;font-size:15px;color:var(--mu);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button.on{color:var(--acc);border-bottom-color:var(--acc);font-weight:700}
+main{padding-top:18px;padding-bottom:60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
+.card h2{font-size:18px;margin-bottom:8px}
+.card.src{border:2px solid #a5b4fc;background:#fbfbff}
+.btn{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600;color:var(--sub);line-height:1.4}
+a.btn{display:inline-block;text-decoration:none}
+.btn:hover{background:#f1f5f9}
+.btn.pr{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pr:hover{background:var(--acc2)}
+.btn.on{background:var(--accw);border-color:#a5b4fc;color:var(--acc2)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.f{margin-bottom:14px}
+.lb{display:block;font-weight:600;font-size:14px;margin-bottom:6px;color:var(--sub)}
+input[type=file]{font-size:14px}
+textarea{width:100%;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;background:#fff;font-size:16px;resize:vertical;line-height:1.6}
+textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px #c7d2fe}
+.srcbox{font-family:Consolas,Menlo,monospace;font-size:12px;height:220px;margin-top:10px;white-space:pre;background:#0f172a;color:#e2e8f0}
+.steps{margin:8px 0 0;padding-left:22px;font-size:14px}
+.steps li{margin-bottom:4px}
+.mu{color:var(--mu);font-size:13px}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600;background:#f1f5f9;color:var(--sub);border:1px solid var(--line)}
+.pill.ok{background:var(--okw);color:var(--ok);border-color:#a7f3d0}
+.pill.wa{background:var(--waw);color:var(--wa);border-color:#fde68a}
+.res{margin-top:12px;font-size:14px;border-radius:10px;padding:10px 12px}
+.res.ok{background:var(--okw);color:var(--ok)}.res.err{background:var(--dgw);color:var(--dg)}
+.job{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
+.job.hit{background:var(--okw);border-color:#a7f3d0}.job.gap{background:var(--waw);border-color:#fde68a}
+.job p{margin:6px 0 0;font-size:14px}
+.bar{height:8px;border-radius:8px;background:#e2e8f0;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.out{min-height:360px;font-size:14px;background:#fbfcfe}
+.qa{border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px}
+.qa .q{font-weight:700;margin-bottom:6px}
+.qa .h{font-size:14px;background:#f8fafc;border-radius:8px;padding:10px;color:var(--sub)}
+.qa .h b{color:var(--acc2)}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.chk input{width:18px;height:18px}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.stat div{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--acc2)}
+.stat span{font-size:12px;color:var(--mu)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:90vw;text-align:center}
+#toast.show{opacity:1}
+@media(max-width:720px){.card{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <div class="brand"><div class="logo">CL</div><div><h1>CareerLog<small>出力アプリ</small></h1><div class="mu" id="tag"></div></div></div>
+  <div class="acts">
+   <a class="btn pr" href="index.html" data-nav="index.html">← 📝 記録アプリへ</a>
+   <label class="sw"><input type="checkbox" id="internal"><span class="sl"></span><span class="swl">社内共有モード<small>評価・育成専用UI</small></span></label>
+  </div>
+ </div>
+ <div class="wrap"><div class="badge" id="badge"></div></div>
+ <div class="wrap viewrow">分野の表示：<div class="seg" id="viewSeg"></div></div>
+</header>
+<nav><div class="wrap tabs" id="tabs"></div></nav>
+<main class="wrap" id="main"></main>
+<div id="toast" role="status" aria-live="polite"></div>
 
-社内共有モード
-評価・育成専用UI
-🔒 完全ローカル処理・サーバー送信ゼロ（貼り付けた内容も外部に送りません）
-⚠ この画面では保存できません（読み込んだデータは画面を閉じると消えます）
-分野の表示：
-両方表示（市場×現場）
-求人サイト基準
-自職場基準
-📥 データ読み込み
-🔎 求人票ギャップ診断
-📄 3モード出力
-🎤 面接想定質問
-📊 いま使っているデータ
-未読み込み
-データ元：なし
-0
-記録件数
--
-年間創出時間（h）
-0
-苦労した壁の記録
-この出力アプリは記録を読むだけで、書き換えません。記録の追加・修正は記録アプリで行ってください。
+<script>
+'use strict';
+/* このアプリ自身のHTML（画面が作られる前の状態）を覚えておく */
+const APP_SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>String(Math.round(n*10)/10);
+const oneLine=s=>String(s||'').trim().replace(/\s*\n+\s*/g,' / ');
+const short=(s,n=40)=>{const t=[...oneLine(s)];return t.length>n?t.slice(0,n).join('')+'…':t.join('');};
+function today(off=0){const d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function daysSince(s){const p=String(s).split('-').map(Number);const t=new Date(p[0],p[1]-1,p[2]);const n=new Date();n.setHours(0,0,0,0);return Math.round((n-t)/864e5);}
+let tT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('show'),4200);}
 
-← 📝 記録アプリで記録を追加する
-📥 記録アプリのJSONを読み込む
-記録アプリと同じ場所に置いていれば、記録は自動で読み込まれます。自動で読み込めないときは、記録アプリの「💾 データ管理」→「JSONファイルとして保存」（または「JSONをコピー」）で作ったデータを使ってください。
+/* ---------- マスタ（記録アプリと共通） ---------- */
+const WEEK={'1':{n:'課題発見・分析の週',task:'現場の課題を特定し、原因を分析する'},'2':{n:'仕組み化・DX推進の週',task:'業務を仕組み化・自動化して負担を減らす'},'3':{n:'現場定着・推進の週',task:'新しいやり方を現場に定着させる'},'4':{n:'成果検証・数字の週',task:'施策の成果を数字で検証する'}};
+const COMPS=[
+ ['C-01','業務プロセス改革（BPR）・DX推進','定型事務の棚卸し・GAS/AI自動化','BPR DX 自動化 効率化 業務改善 RPA デジタル IT活用 標準化 GAS スプレッドシート','今週の定型事務を書き出し、一番時間がかかる1つの手順を5行で書く'],
+ ['C-02','KPIマネジメント・事業数値管理','在籍数・継続率・受講率の数字管理','KPI KGI 数値管理 予実 目標達成 売上管理 数値目標 予算達成 継続率','追っている数字を3つ書き出し、1つの目標値と現状の差を割合で出す'],
+ ['C-03','ステークホルダー折衝・合意形成','保護者・本部・講師との調整','ステークホルダー 折衝 合意形成 交渉 調整 関係構築 社内外 利害調整','動かしたい案件の関係者と、それぞれの「得すること・困ること」を書く'],
+ ['C-04','人材育成・オンボーディング設計','新人講師・バイトの立ち上げ育成','オンボーディング 育成 研修 OJT 教育 指導 部下 マネジメント経験 新人','新人から受けた質問を1つ選び「結論・手順・困ったら」の3行回答を作る'],
+ ['C-05','マルチユニット（複数拠点）統括','複数教室の横断運営','マルチユニット 複数拠点 複数店舗 エリア 統括 店舗運営 スーパーバイザー 多店舗','自拠点の工夫を1つ、他拠点でも使える3行手順にまとめて共有する'],
+ ['C-06','カスタマーサクセス・チャーン改善','退会予兆面談・継続率アップ（Comiru活用）','カスタマーサクセス チャーン LTV リテンション NPS 顧客満足 解約 リピート 継続利用 顧客対応','退会予兆のサインを3つ決め、該当件数だけ確認する（名前はメモしない）'],
+ ['C-07','新規事業開発・0→1企画推進','新講座・新イベントの立ち上げ','新規事業 0→1 事業開発 PoC 企画 立ち上げ 新規 サービス開発','「あったらいいのに」の声を1つ選び、小さな体験版を1行で企画する'],
+ ['C-08','P&L（損益）管理・収益構造改善','教室収支・人件費コントロール','P&L 損益 収益 コスト 利益 粗利 予算管理 収益改善','人件費・シフトで「ムダかも」を1つ探し、時間/月で見積もる'],
+ ['C-09','事業戦略立案・リソース最適配分','年間計画・講師配置の最適化','戦略 リソース 中期計画 事業計画 経営企画 優先順位 計画策定','今期やりたいことを「効果×手間」で上位2つに絞る'],
+ ['C-10','データ分析・意思決定支援（BI）','成績・出欠データの集計活用','データ 分析 BI クロス集計 可視化 Excel エクセル SQL 意思決定','手元のデータで2項目を掛け合わせた表を作り、気づきを1行書く'],
+ ['C-11','プロジェクトマネジメント（PMO）','講習・イベントの段取り管理','PMO WBS プロジェクト 進捗 スケジュール 推進','次の講習・イベントの作業を書き出し、担当と締切をつける'],
+ ['C-12','組織開発・エンゲージメント向上','講師チームの雰囲気・定着づくり','組織開発 エンゲージメント 1on1 心理的安全性 組織 チームビルディング 離職 風土 採用','スタッフのがんばりを1つ見つけ、具体的な一言で伝えて反応をメモする'],
+ ['C-13','リスク管理・コンプライアンス統制','個人情報・トラブル予防','リスク コンプライアンス 内部統制 法令 セキュリティ 監査 個人情報','起きそうなトラブルを1つ選び、初動を3行で決めて共有する'],
+ ['C-14','アライアンス・事業提携（BD）','教習所・私立高校との連携','アライアンス 提携 BD パートナー 協業 渉外 法人営業 事業提携','組めそうな相手と「お互いの得」を1行で書く（条件提示の前に上長へ方針確認）'],
+ ['C-15','チェンジマネジメント（組織変革）','新ルール・新ツールの現場定着','チェンジマネジメント 変革 改革 定着 組織変革 変化','変えたいルールについて、反対しそうな人の不安と答えを3行で用意する']
+].map(([id,mt,ft,kw,act])=>({id,mt,ft,kw:kw.split(' '),act}));
+const CMAP=Object.fromEntries(COMPS.map(c=>[c.id,c]));
+const LOCAL=[['退会予兆面談','解約予兆の先回り顧客面談'],['Comiru','顧客管理SaaS'],['GAS','業務自動化スクリプト（GAS）'],['教室長','拠点責任者'],['室長','拠点責任者'],['講師アルバイト','アルバイトスタッフ'],['バイト講師','アルバイトスタッフ'],['アルバイト','アルバイトスタッフ'],['バイト','アルバイトスタッフ'],['教習所','地域事業者（自動車教習所）'],['私立高校','地域教育機関（私立高校）'],['保護者','顧客（保護者）'],['生徒','受講者'],['教室','拠点'],['講師','スタッフ'],['退会','解約'],['入塾','新規契約'],['塾','教育サービス事業']];
+const LOCAL_RE=new RegExp(LOCAL.map(x=>x[0]).sort((a,b)=>b.length-a.length).join('|'),'g');
+const LOCAL_MAP=Object.fromEntries(LOCAL);
+const localReplace=s=>s.replace(LOCAL_RE,m=>LOCAL_MAP[m]);
 
-ファイルを選ぶ
-ファイルが選択されていません
-または、JSONの中身を貼り付け
-{"app":"CareerLog","logs":[...]}
+/* ---------- 状態 ---------- */
+const OUT_KEY='careerlog_out_v1',REC_KEY='careerlog_v1';
+let storageOK=true,recordLogs=null;
+let S={logs:[],src:'',set:{internal:false,view:'both',repl:true}};
+const UI={tab:1,out:'resume',job:'',jobRes:null,imp:'',msg:null,showSrc:false};
+function norm(r){
+ if(!r||typeof r!=='object'||!/^\d{4}-\d{2}-\d{2}$/.test(r.date)||typeof r.action!=='string'||!r.action.trim())return null;
+ const str=v=>typeof v==='string'?v:'',num=v=>{if(v===null||v===''||v===undefined)return null;const n=parseFloat(v);return isFinite(n)&&n>=0?n:null;};
+ const comps=(Array.isArray(r.comps)?r.comps:[]).filter(c=>CMAP[c]).slice(0,2);if(!comps.length)comps.push('C-01');
+ return {id:str(r.id),date:r.date,weekType:WEEK[r.weekType]?String(r.weekType):'1',comps,issue:str(r.issue),action:r.action,reaction:str(r.reaction),wall:str(r.wall),invest:num(r.invest),monthly:num(r.monthly),settled:!!r.settled,createdAt:Number(r.createdAt)||0};
+}
+function load(){
+ try{
+  const o=localStorage.getItem(OUT_KEY);
+  if(o){const d=JSON.parse(o);if(d){Object.assign(S.set,d.set||{});if(Array.isArray(d.logs)){S.logs=d.logs.map(norm).filter(Boolean);S.src=d.src||'';}}}
+  const r=localStorage.getItem(REC_KEY);
+  if(r){const d=JSON.parse(r);if(d&&Array.isArray(d.logs)){recordLogs=d.logs.map(norm).filter(Boolean);}}
+ }catch(e){storageOK=false;}
+ if(recordLogs&&recordLogs.length&&S.src!=='import'&&S.src!=='demo'){S.logs=recordLogs;S.src='record';}
+}
+function save(){
+ if(!storageOK)return;
+ try{localStorage.setItem(OUT_KEY,JSON.stringify({logs:S.src==='record'?[]:S.logs,src:S.src,set:S.set}));}
+ catch(e){storageOK=false;renderHead();toast('この画面では保存できません（読み込んだデータは画面を閉じると消えます）');}
+}
 
-貼り付けた内容を読み込む
-デモデータで試す
+/* ---------- 言い換え ---------- */
+const REPL=[['面接突破用','評価面談用'],['職務経歴書','キャリア実績シート'],['求人サイト基準','汎用ビジネス基準'],['転職用','キャリア開発用'],['転職','キャリア開発'],['求人票','役割要件'],['面接官','評価者'],['面接','評価面談']];
+function L(s){let r=String(s);if(!S.set.internal)return r;REPL.forEach(([a,b])=>{r=r.split(a).join(b);});return r;}
+function compText(c){const v=S.set.view;return v==='market'?c.mt:v==='field'?c.ft:c.mt+'（'+c.ft+'）';}
+
+/* ---------- 計算 ---------- */
+function roiOf(l){const mo=parseFloat(l.monthly),inv=parseFloat(l.invest);if(!(mo>0))return null;const i=inv>0?inv:0;return {inv:i,mo,annual:mo*12,payback:i>0?i/mo:0};}
+const roiLine=r=>`年間約${fmt(r.annual)}時間を創出（投資${fmt(r.inv)}時間・${r.inv>0?`約${fmt(r.payback)}ヶ月で回収`:'追加投資なし'}）`;
+function counts(logs){const c={};COMPS.forEach(x=>c[x.id]={main:0,sub:0});logs.forEach(l=>{if(c[l.comps[0]])c[l.comps[0]].main++;if(l.comps[1]&&c[l.comps[1]])c[l.comps[1]].sub++;});return c;}
+const score=x=>x.main+x.sub*0.5;
+const sortAsc=a=>[...a].sort((x,y)=>x.date.localeCompare(y.date)||x.createdAt-y.createdAt);
+const sumAnnual=logs=>logs.reduce((a,l)=>{const r=roiOf(l);return a+(r?r.annual:0);},0);
+const topComps=(logs,n)=>{const ct=counts(logs);return COMPS.filter(c=>score(ct[c.id])).sort((a,b)=>score(ct[b.id])-score(ct[a.id])).slice(0,n).map(c=>({c,n:ct[c.id].main+ct[c.id].sub}));};
+
+/* ---------- 求人票照合 ---------- */
+function analyzeJob(text){
+ const s=text.toLowerCase(),ct=counts(S.logs);
+ return COMPS.map(c=>{let sc=0;const hits=[];c.kw.forEach(k=>{const n=s.split(k.toLowerCase()).length-1;if(n){sc+=n;hits.push(k);}});return {id:c.id,sc,hits,mine:ct[c.id].main+ct[c.id].sub};})
+  .filter(x=>x.sc>0).sort((a,b)=>b.sc-a.sc).slice(0,5);
+}
+
+/* ---------- 文章生成 ---------- */
+const EMPTY='まだデータがありません。「データ読み込み」タブで、記録アプリのJSONを読み込んでください（お試しはデモデータでもできます）。';
+function genResume(){
+ const logs=sortAsc(S.logs);if(!logs.length)return EMPTY;
+ const g={};logs.forEach(l=>{(g[l.comps[0]]=g[l.comps[0]]||[]).push(l);});
+ const groups=Object.entries(g).sort((a,b)=>b[1].length-a[1].length),tot=sumAnnual(logs);
+ let md=`# 職務経歴書（実績パート）\n\n作成日：${today()}　対象記録：${logs.length}件（${logs[0].date}〜${logs[logs.length-1].date}）\n\n## 職務要約\n${groups.slice(0,3).map(([id])=>CMAP[id].mt).join('、')}を中心に、現場起点の業務改善と仕組み化を推進。${tot?`記録した改善施策の合計で、年間約${fmt(tot)}時間の業務時間を創出（自己計測ベース）。`:''}\n\n## 主な実績（STAR形式）\n`;
+ groups.forEach(([id,ls],i)=>{
+  md+=`\n### ${i+1}. ${CMAP[id].mt}\n`;
+  ls.forEach(l=>{const r=roiOf(l);
+   md+=`\n**${l.date}**\n- 状況（S）：${oneLine(l.issue)||'（記録なし）'}\n- 課題（T）：${WEEK[l.weekType].task}\n- 行動（A）：${oneLine(l.action)}\n- 結果（R）：${oneLine(l.reaction)}${r?'／'+roiLine(r):''}\n`+(l.wall?`- 困難と突破：${oneLine(l.wall)}\n`:'');});
+ });
+ md+=`\n## 活かせる専門性\n`+groups.map(([id])=>`- ${CMAP[id].mt}`).join('\n')+'\n';
+ if(S.set.repl)md=localReplace(md);
+ return L(md);
+}
+function genEval(){
+ const all=sortAsc(S.logs);if(!all.length)return EMPTY;
+ let logs=all.filter(l=>daysSince(l.date)<=183);if(!logs.length)logs=all;
+ const ct=counts(logs),wk={1:0,2:0,3:0,4:0};logs.forEach(l=>wk[l.weekType]++);
+ const gaps=COMPS.filter(c=>!score(ct[c.id])).slice(0,3),tot=sumAnnual(logs);
+ const done=logs.filter(l=>l.settled).length,due=logs.filter(l=>!l.settled&&daysSince(l.date)>=14).length;
+ let md=`# 半期 人事評価・自己振り返りシート\n\n対象期間：${logs[0].date}〜${logs[logs.length-1].date}（${logs.length}件）\n\n## 1. 取り組みサマリー\n- 主な分野：${topComps(logs,3).map(x=>compText(x.c)).join('、')}\n- 週タイプ内訳：課題発見 ${wk[1]} / 仕組み化 ${wk[2]} / 定着 ${wk[3]} / 成果検証 ${wk[4]}\n`+(tot?`- 改善による創出時間：年間約${fmt(tot)}時間（自己計測）\n`:'')+`\n## 2. 主な成果\n`;
+ logs.forEach(l=>{const r=roiOf(l);md+=`- ${l.date}：${short(l.action,60)} → ${short(l.reaction,60)}${r?`（${roiLine(r)}）`:''}\n`;});
+ const walls=logs.filter(l=>l.wall);
+ md+=`\n## 3. 苦労した点と工夫\n`+(walls.length?walls.map(l=>`- ${l.date}：${oneLine(l.wall)}`).join('\n'):'- （記録なし）')+'\n';
+ md+=`\n## 4. 定着状況（2週間後の確認）\n- 確認済：${done}件 / 確認待ち：${due}件\n\n## 5. 来期に伸ばしたい分野\n`+(gaps.length?gaps.map(c=>`- ${compText(c)}：まず「${c.act}」から着手`).join('\n'):'- 15分野すべてに記録あり。強みの分野で成果の数字化を進める')+'\n';
+ return L(md);
+}
+function genPort(){
+ const logs=sortAsc(S.logs);if(!logs.length)return EMPTY;
+ const tot=sumAnnual(logs);
+ let md=`# キャリアポートフォリオ\n\n## 強みサマリー\n`;
+ topComps(logs,3).forEach((x,i)=>{const ex=logs.filter(l=>l.comps[0]===x.c.id).pop()||logs.find(l=>l.comps.includes(x.c.id));md+=`\n### ${i+1}位：${compText(x.c)}（${x.n}件）\n- 代表エピソード：${ex?short(ex.action,80):''}\n`;});
+ md+=`\n## 数字で見る実績\n- 記録数：${logs.length}件\n- 年間創出時間（合計）：${tot?'約'+fmt(tot)+'時間':'未記録'}\n- 定着確認済：${logs.filter(l=>l.settled).length}件\n\n## プロジェクトストーリー（時系列）\n`;
+ logs.forEach(l=>{const r=roiOf(l);md+=`\n### ${l.date}｜${WEEK[l.weekType].n}\n- 分野：${l.comps.map(id=>compText(CMAP[id])).join('、')}\n`+(l.issue?`- 背景：${oneLine(l.issue)}\n`:'')+`- 行動：${oneLine(l.action)}\n- 現場の反応：${oneLine(l.reaction)}\n`+(r?`- 効果：${roiLine(r)}\n`:'')+(l.wall?`- 壁と突破：${oneLine(l.wall)}\n`:'');});
+ return L(md);
+}
+function outText(){return UI.out==='eval'?genEval():UI.out==='port'?genPort():genResume();}
+function genQs(){
+ const logs=S.logs,qs=[];
+ const rl=logs.map(l=>({l,r:roiOf(l)})).filter(x=>x.r).sort((a,b)=>b.r.annual-a.r.annual);
+ if(rl.length){const {l,r}=rl[0];qs.push({q:`「年間約${fmt(r.annual)}時間の創出」とありますが、その数字はどう測りましたか？前提と根拠を教えてください。`,h:`あなたの記録：投資${fmt(r.inv)}時間／月${fmt(r.mo)}時間の削減（${l.date}「${short(l.action,30)}」）。導入前の所要時間を何回測ったか、誰の作業時間かを添えると信頼されます。完璧な数字でなくても、前提を正直に言うのが正解です。`});}
+ else qs.push({q:'その成果を数字で言うとどれくらいですか？',h:'ROI（投資時間・月の削減時間）の記録がまだありません。記録アプリで1件入れておくと、ここで具体的な答え方を作れます。割合（継続率＋5%など）でも十分です。'});
+ const wl=logs.filter(l=>l.wall).sort((a,b)=>b.date.localeCompare(a.date));
+ if(wl.length){const l=wl[0];qs.push({q:'その取り組みで一番反対したのは誰ですか？どう乗り越え、何が失敗でしたか？',h:`あなたの記録：「${short(l.wall,70)}」。①反対の理由を相手の立場で説明 → ②自分が変えたこと → ③結果（${short(l.reaction,40)}）の順に話すと、深掘りに耐えられます。`});}
+ else qs.push({q:'うまくいかなかったこと、反対されたことはありますか？',h:'「苦労した壁」の記録がまだありません。小さな反対や失敗でも1件書いておくと、ここで答え方のヒントを作れます。'});
+ const gap=UI.jobRes&&UI.jobRes.find(x=>!x.mine);
+ if(gap){const c=CMAP[gap.id];qs.push({q:`この${L('求人票')}で重視される「${c.mt}」の経験が少ないようですが、どうキャッチアップしますか？`,h:`「まだ少ない」と認めたうえで、もう始めた一歩を伝えます。例：「${c.act}」。実際にやって記録しておけば「すでに着手済み」と言えます。`});}
+ else{const s=logs.filter(l=>l.settled).length,m=logs.filter(l=>l.comps.includes('C-05')).length;qs.push({q:'その成果は、あなたがいなくても続いていますか？別の拠点でも再現できますか？',h:`あなたの記録：定着確認済 ${s}件・複数拠点への展開（C-05）${m}件。2週間後も続いていたことや、マニュアル化して他拠点に共有した事実が、再現性の証拠になります。`});}
+ return qs;
+}
+
+/* ---------- 入出力 ---------- */
+async function copyText(t){
+ try{await navigator.clipboard.writeText(t);toast('コピーしました');return true;}
+ catch(e){const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy');}catch(_){}ta.remove();toast(ok?'コピーしました':'コピーできませんでした。下の「中身を表示」から自分でコピーしてください');return ok;}
+}
+function download(name,text,type){
+ try{const url=URL.createObjectURL(new Blob([text],{type:type||'text/markdown'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('ダウンロードを開始しました（始まらない場合は「コピー」をお使いください）');}
+ catch(e){toast('この画面ではダウンロードできません。「コピー」をお使いください');}
+}
+function importData(text){
+ let d;try{d=JSON.parse(text);}catch(e){UI.msg={t:'JSONとして読み取れませんでした。記録アプリで保存したファイルかご確認ください。',c:'err'};return render();}
+ const arr=Array.isArray(d)?d:(d&&Array.isArray(d.logs)?d.logs:null);
+ if(!arr){UI.msg={t:'CareerLogのバックアップ形式ではありません。',c:'err'};return render();}
+ const logs=arr.map(norm).filter(Boolean);
+ if(!logs.length){UI.msg={t:'読み取れる記録が0件でした。',c:'err'};return render();}
+ S.logs=logs;S.src='import';UI.jobRes=null;UI.imp='';save();
+ UI.msg={t:`${logs.length}件の記録を読み込みました。上のタブから出力できます。`,c:'ok'};render();
+}
+function demoLogs(){
+ return [
+  {date:today(-28),weekType:'1',comps:['C-10','C-01'],issue:'月末の出欠・振替集計を手作業で行い、毎月約6時間かかっていた',action:'集計手順を15分で棚卸しし、手入力・転記・確認の3工程に分解。転記が全体の約6割と判明',reaction:'講師からも「転記ミスの修正が一番つらい」との声。困りごとをチームで共有できた',settled:true},
+  {date:today(-21),weekType:'2',comps:['C-01','C-11'],issue:'転記作業の負担とミスが多い',action:'GASでスプレッドシートの出欠データを自動集計し、連絡文の下書きも自動作成する仕組みを作成',reaction:'初回は列ズレで1件エラー。確認用チェック欄を足したら安定した',wall:'ベテラン講師から「手で見た方が確実」と反対。1か月は手作業と並行運用し、差分ゼロを一緒に確認して納得を得た',invest:6,monthly:4.5,settled:true},
+  {date:today(-14),weekType:'3',comps:['C-05','C-15'],issue:'近隣の教室でも同じ集計に時間がかかっている',action:'近隣2教室に同じ仕組みを展開。担当者向けに10分の操作説明と3行マニュアルを用意',reaction:'1教室はすぐ定着、もう1教室は入力ルールがばらばらで手直しが必要と分かった',wall:'「うちは特殊だから」と言われた。共通ルールを3つに絞り、残りは各教室に任せた',invest:3,monthly:6},
+  {date:today(-7),weekType:'3',comps:['C-14','C-03'],issue:'大学生講師の応募が少ない時期がある',action:'近隣の自動車教習所に、講師募集の掲示物を相互に置く案を初回打診。条件提示の前に上長と方針（金銭なし・掲示のみ）を確認',reaction:'先方は前向き。繁忙期は掲示スペースが足りないとの懸念が出たため、時期をずらす案を持ち帰った',wall:'本部から「外部と勝手に約束しないように」と指摘。事前確認のテンプレを作り、打診前に必ず通す運用にした',invest:2},
+  {date:today(-2),weekType:'4',comps:['C-02','C-06'],issue:'退会の多くに直前まで気づけていなかった',action:'退会予兆チェック（欠席2回連続・宿題未提出）を導入し、4週間の数字を確認',reaction:'予兆のあった家庭に先回り面談した結果、該当月の継続率が前年同月比で+5%。講師が欠席を自分から報告してくれるようになった',invest:2,monthly:2}
+ ].map((l,i)=>norm(Object.assign({id:'demo-0'+(i+1),createdAt:i},l)));
+}
+
+/* ---------- 描画 ---------- */
+function renderHead(){
+ $('#tag').textContent=L('記録から職務経歴書・面接対策をつくる');
+ $('#internal').checked=!!S.set.internal;
+ $('#badge').innerHTML='🔒 完全ローカル処理・サーバー送信ゼロ（貼り付けた内容も外部に送りません）'+(storageOK?'':'<span class="warn">⚠ この画面では保存できません（読み込んだデータは画面を閉じると消えます）</span>');
+ $('#viewSeg').innerHTML=[['both','両方表示（市場×現場）'],['market',L('求人サイト基準')],['field','自職場基準']].map(([k,t])=>`<button data-act="view" data-v="${k}" class="${S.set.view===k?'on':''}">${esc(t)}</button>`).join('');
+ $('#tabs').innerHTML=['📥 データ読み込み','🔎 '+L('求人票ギャップ診断'),'📄 3モード出力','🎤 '+L('面接想定質問')].map((n,i)=>`<button data-act="tab" data-v="${i+1}" class="${UI.tab===i+1?'on':''}">${esc(n)}</button>`).join('');
+}
+const srcName=()=>({record:'記録アプリ（同じブラウザ内の記録）',import:'読み込んだJSONファイル',demo:'デモデータ'})[S.src]||'なし';
+function srcCard(){
+ return `<section class="card src"><h2>🧩 このアプリのHTML（output.html）を保存する</h2>
+ <p class="mu" style="margin:0">GitHubに上げるためのファイルを、ここから作れます。上から順に試して、できた方法でOKです。</p>
+ <ol class="steps">
+  <li><b>「⬇️ output.html をダウンロード」</b>を押す → 保存されたファイルをそのままGitHubへ（いちばん確実）</li>
+  <li>うまくいかなければ<b>「📋 HTMLをまるごとコピー」</b>を押す → メモ帳に貼り付けて <code>output.html</code> という名前で保存</li>
+  <li>それでもダメなら<b>「👀 中身を表示」</b>→「全部選択」を押してから、Ctrl+C（Macは Cmd+C）でコピー</li>
+ </ol>
+ <div class="row" style="margin-top:10px"><button class="btn pr" data-act="srcDl">⬇️ output.html をダウンロード</button><button class="btn pr" data-act="srcCopy">📋 HTMLをまるごとコピー</button><button class="btn" data-act="srcShow">${UI.showSrc?'🙈 中身を隠す':'👀 中身を表示'}</button></div>
+ ${UI.showSrc?`<textarea class="srcbox" id="srcBox" readonly aria-label="このアプリのHTML">${esc(APP_SRC)}</textarea><div class="row" style="margin-top:8px"><button class="btn" data-act="srcSelect">全部選択</button><span class="mu">先頭が &lt;!DOCTYPE html&gt;、最後が &lt;/html&gt; になっていれば正しい中身です（全 ${APP_SRC.split('\n').length} 行）</span></div>`:''}
+ </section>`;
+}
+function renderTab1(){
+ const n=S.logs.length,m=UI.msg,tot=sumAnnual(S.logs);
+ $('#main').innerHTML=srcCard()+`<section class="card"><h2>📊 いま使っているデータ</h2>
+ <div class="row"><span class="pill ${n?'ok':'wa'}">${n?'読み込み済み':'未読み込み'}</span><span class="pill">データ元：${esc(srcName())}</span></div>
+ <div class="stat"><div><b>${n}</b><span>記録件数</span></div><div><b>${tot?fmt(tot):'-'}</b><span>年間創出時間（h）</span></div><div><b>${S.logs.filter(l=>l.wall).length}</b><span>苦労した壁の記録</span></div></div>
+ ${recordLogs&&recordLogs.length&&S.src!=='record'?`<div class="row" style="margin-top:12px"><button class="btn" data-act="useRecord">このブラウザの記録アプリのデータ（${recordLogs.length}件）に切り替える</button></div>`:''}
+ <p class="mu">この出力アプリは記録を読むだけで、書き換えません。記録の追加・修正は記録アプリで行ってください。</p>
+ <a class="btn" href="index.html" data-nav="index.html">← 📝 記録アプリで記録を追加する</a></section>
+ <section class="card"><h2>📥 記録アプリのJSONを読み込む</h2>
+ <p class="mu">記録アプリと同じ場所に置いていれば、記録は自動で読み込まれます。自動で読み込めないときは、記録アプリの「💾 データ管理」→「JSONファイルとして保存」（または「JSONをコピー」）で作ったデータを使ってください。</p>
+ <div class="f"><label class="lb" for="impFile">ファイルを選ぶ</label><input type="file" id="impFile" accept=".json,application/json"></div>
+ <div class="f"><label class="lb" for="imp">または、JSONの中身を貼り付け</label><textarea id="imp" rows="4" placeholder='{"app":"CareerLog","logs":[...]}'>${esc(UI.imp)}</textarea></div>
+ <div class="row"><button class="btn pr" data-act="impRun">貼り付けた内容を読み込む</button><button class="btn" data-act="demo">デモデータで試す</button></div>
+ ${m?`<div class="res ${m.c}">${esc(m.t)}</div>`:''}</section>`;
+}
+function renderTab2(){
+ const jr=UI.jobRes,max=jr&&jr.length?jr[0].sc:1;
+ $('#main').innerHTML=`<section class="card"><h2>🔎 ${esc(L('求人票ギャップ診断'))}</h2>
+ <p class="mu">${esc(L('dodaやビズリーチなどの求人票から「仕事内容・必須要件・歓迎要件」をコピーして貼り付けてください。照合はこの画面の中だけで行い、外部には送信しません。'))}</p>
+ <textarea id="job" rows="7" placeholder="例：複数店舗の運営改善、KPI管理、業務効率化の推進経験、スタッフ育成…">${esc(UI.job)}</textarea>
+ <div class="row" style="margin-top:8px"><button class="btn pr" data-act="jobRun">照合する</button>${S.logs.length?'':'<span class="mu">※記録が未読み込みのため、「強み一致」は判定できません</span>'}</div>
+ ${jr?(jr.length?`<h3 style="font-size:16px;margin-top:16px">重視されている分野 上位${jr.length}</h3>`+jr.map(x=>{const c=CMAP[x.id];return `<div class="job ${x.mine?'hit':'gap'}"><div class="row"><b>${c.id} ${esc(compText(c))}</b><span class="pill ${x.mine?'ok':'wa'}">${x.mine?`✅ 強み一致（記録${x.mine}件）`:'⚠ 不足ギャップ'}</span></div>
+ <div class="bar"><i style="width:${Math.round(x.sc/max*100)}%"></i></div>
+ <p class="mu">${esc(L('求人票'))}で見つかった言葉：${esc(x.hits.join('、'))}</p>
+ <p>${x.mine?'💬 アピール材料：記録した実績を、この分野の言葉で語れます。「3モード出力」の'+esc(L('職務経歴書'))+'で該当箇所を確認しましょう。':'⏱ 今すぐ取り組む15分アクション：'+esc(c.act)}</p></div>`;}).join('')+`<p class="mu" style="margin-top:10px">不足ギャップは「${esc(L('面接想定質問'))}」タブの質問にも反映されます。</p>`:'<div class="res err">15分野に関係する言葉が見つかりませんでした。要件の部分を多めに貼り付けてください。</div>'):''}</section>`;
+}
+function renderTab3(){
+ const t=outText();
+ $('#main').innerHTML=`<section class="card"><h2>📄 3モード出力</h2>
+ <div class="seg" style="margin:6px 0 12px">${[['resume',L('【転職用】職務経歴書')],['eval','【社内用】半期評価・振り返りシート'],['port','【実績集】ポートフォリオ']].map(([k,n])=>`<button data-act="out" data-v="${k}" class="${UI.out===k?'on':''}">${esc(n)}</button>`).join('')}</div>
+ ${UI.out==='resume'?`<label class="chk" style="margin-bottom:10px"><input type="checkbox" id="repl" ${S.set.repl?'checked':''}>業界ローカル用語をビジネス共通言語に置き換える（例：教室→拠点、Comiru→顧客管理SaaS）</label>`:''}
+ <textarea class="out" id="outText" readonly aria-label="出力された文章">${esc(t)}</textarea>
+ <div class="row" style="margin-top:10px"><button class="btn pr" data-act="outCopy">📋 コピー</button><button class="btn" data-act="outDl">⬇️ Markdownで保存</button><button class="btn" data-act="outAI">🤖 AIリライト依頼文付きでコピー</button></div>
+ <p class="mu">「AIリライト依頼文付きでコピー」を押すと、整え方の指示を先頭に付けてコピーします。普段お使いのAI（ClaudeやChatGPTなど）に貼り付けて送ってください。数字や事実は自分の記録と合っているか、必ず確かめてから使いましょう。</p></section>`;
+}
+function renderTab4(){
+ const qs=genQs();
+ $('#main').innerHTML=`<section class="card"><h2>🎤 ${esc(L('面接官の深掘り想定質問3選'))}</h2>
+ <p class="mu">${esc(L('記録したROI・苦労した壁・求人票の診断結果から、面接官が突っ込んできそうな質問と、自分の記録を使った答え方のヒントを作ります。'))}${UI.jobRes?'':' 先に「'+esc(L('求人票ギャップ診断'))+'」をすると、3問目が求人に合わせた質問になります。'}</p>
+ ${S.logs.length?qs.map((x,i)=>`<div class="qa"><div class="q">Q${i+1}．${esc(x.q)}</div><div class="h"><b>回答の組み立てヒント</b><br>${esc(x.h)}</div></div>`).join('')+`<button class="btn" data-act="qCopy">📋 質問とヒントをコピー</button>`:`<div class="res err">${esc(EMPTY)}</div>`}</section>`;
+}
+function render(){renderHead();[renderTab1,renderTab2,renderTab3,renderTab4][UI.tab-1]();}
+
+/* ---------- 操作 ---------- */
+const AI_PROMPT='以下は私の業務記録から作った文章です。事実・数字・日付は変えずに、読みやすく伝わる日本語に整えてください。誇張や、書かれていない実績の追加はしないでください。\n\n---\n\n';
+const ACT={
+ tab:d=>{UI.tab=+d.v;UI.msg=null;render();window.scrollTo(0,0);},
+ view:d=>{S.set.view=d.v;save();render();},
+ impRun:()=>{if(!UI.imp.trim()){UI.msg={t:'JSONの中身を貼り付けてください。',c:'err'};return render();}importData(UI.imp);},
+ demo:()=>{S.logs=demoLogs();S.src='demo';UI.jobRes=null;save();UI.msg={t:'デモデータ（架空の5件）を読み込みました。上のタブから出力を試せます。',c:'ok'};render();},
+ useRecord:()=>{S.logs=recordLogs;S.src='record';UI.jobRes=null;save();UI.msg={t:'記録アプリのデータに切り替えました。',c:'ok'};render();},
+ jobRun:()=>{if(!UI.job.trim()){toast(L('求人票の文章を貼り付けてください'));return;}UI.jobRes=analyzeJob(UI.job);render();},
+ out:d=>{UI.out=d.v;render();},
+ outCopy:()=>copyText(outText()),
+ outDl:()=>download(`careerlog-${UI.out}-${today()}.md`,outText()),
+ outAI:()=>copyText(AI_PROMPT+outText()),
+ qCopy:()=>copyText(genQs().map((x,i)=>`Q${i+1}．${x.q}\n【回答の組み立てヒント】${x.h}`).join('\n\n')),
+ srcDl:()=>download('output.html',APP_SRC,'text/html'),
+ srcCopy:async()=>{if(await copyText(APP_SRC))toast('output.html の中身をコピーしました。メモ帳に貼り付けて「output.html」で保存してください');},
+ srcShow:()=>{UI.showSrc=!UI.showSrc;render();if(UI.showSrc)setTimeout(()=>{const b=$('#srcBox');if(b)b.scrollIntoView({block:'center'});},30);},
+ srcSelect:()=>{const b=$('#srcBox');if(!b)return;b.focus();b.select();let ok=false;try{ok=document.execCommand('copy');}catch(e){}toast(ok?'コピーしました。メモ帳に貼り付けてください':'全部選択しました。Ctrl+C（Macは Cmd+C）でコピーしてください');}
+};
+/* 埋め込み表示（確認画面など）の中ではページ移動せず、案内だけ出す */
+const inFrame=(()=>{try{return window.self!==window.top;}catch(e){return true;}})();
+document.addEventListener('click',e=>{
+ const nav=e.target.closest('[data-nav]');
+ if(nav){if(inFrame){e.preventDefault();toast('この確認画面では移動できません。GitHubに index.html（記録）と output.html（出力）を同じ場所に置くと、このボタンで記録アプリへ移動できます');}return;}
+ const el=e.target.closest('[data-act]');if(!el)return;const f=ACT[el.dataset.act];if(f)f(el.dataset);
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='imp')UI.imp=t.value;else if(t.id==='job')UI.job=t.value;});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.id==='internal'){S.set.internal=t.checked;save();render();toast(t.checked?'社内共有モード：表現を社内向けに切り替えました':'通常モードに戻しました');}
+ else if(t.id==='repl'){S.set.repl=t.checked;save();$('#outText').value=outText();}
+ else if(t.id==='impFile'&&t.files&&t.files[0]){const r=new FileReader();r.onload=()=>importData(String(r.result||''));r.onerror=()=>{UI.msg={t:'ファイルを読み込めませんでした。',c:'err'};render();};r.readAsText(t.files[0]);}
+});
+
+/* ---------- 起動 ---------- */
+load();
+render();
+if(!storageOK)toast('この画面では保存できません（読み込んだデータは画面を閉じると消えます）');
+</script></body></html>
