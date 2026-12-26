@@ -139,7 +139,7 @@ const localReplace=s=>s.replace(LOCAL_RE,m=>LOCAL_MAP[m]);
 /* ---------- 状態 ---------- */
 const OUT_KEY='careerlog_out_v1',REC_KEY='careerlog_v1';
 let storageOK=true,recordLogs=null;
-let S={logs:[],src:'',set:{internal:false,view:'both',repl:true}};
+let S={logs:[],profile:null,src:'',set:{internal:false,view:'both',repl:true}};
 const UI={tab:1,out:'resume',job:'',jobRes:null,imp:'',msg:null,showSrc:false};
 function norm(r){
  if(!r||typeof r!=='object'||!/^\d{4}-\d{2}-\d{2}$/.test(r.date)||typeof r.action!=='string'||!r.action.trim())return null;
@@ -150,15 +150,15 @@ function norm(r){
 function load(){
  try{
   const o=localStorage.getItem(OUT_KEY);
-  if(o){const d=JSON.parse(o);if(d){Object.assign(S.set,d.set||{});if(Array.isArray(d.logs)){S.logs=d.logs.map(norm).filter(Boolean);S.src=d.src||'';}}}
+  if(o){const d=JSON.parse(o);if(d){Object.assign(S.set,d.set||{});if(d.profile&&typeof d.profile==='object')S.profile=d.profile;if(Array.isArray(d.logs)){S.logs=d.logs.map(norm).filter(Boolean);S.src=d.src||'';}}}
   const r=localStorage.getItem(REC_KEY);
-  if(r){const d=JSON.parse(r);if(d&&Array.isArray(d.logs)){recordLogs=d.logs.map(norm).filter(Boolean);}}
+  if(r){const d=JSON.parse(r);if(d&&Array.isArray(d.logs)){recordLogs=d.logs.map(norm).filter(Boolean);if(d.profile&&typeof d.profile==='object')S.profile=d.profile;}}
  }catch(e){storageOK=false;}
  if(recordLogs&&recordLogs.length&&S.src!=='import'&&S.src!=='demo'){S.logs=recordLogs;S.src='record';}
 }
 function save(){
  if(!storageOK)return;
- try{localStorage.setItem(OUT_KEY,JSON.stringify({logs:S.src==='record'?[]:S.logs,src:S.src,set:S.set}));}
+ try{localStorage.setItem(OUT_KEY,JSON.stringify({logs:S.src==='record'?[]:S.logs,profile:S.profile,src:S.src,set:S.set}));}
  catch(e){storageOK=false;renderHead();toast('この画面では保存できません（読み込んだデータは画面を閉じると消えます）');}
 }
 
@@ -189,7 +189,15 @@ function genResume(){
  const logs=sortAsc(S.logs);if(!logs.length)return EMPTY;
  const g={};logs.forEach(l=>{(g[l.comps[0]]=g[l.comps[0]]||[]).push(l);});
  const groups=Object.entries(g).sort((a,b)=>b[1].length-a[1].length),tot=sumAnnual(logs);
- let md=`# 職務経歴書（実績パート）\n\n作成日：${today()}　対象記録：${logs.length}件（${logs[0].date}〜${logs[logs.length-1].date}）\n\n## 職務要約\n${groups.slice(0,3).map(([id])=>CMAP[id].mt).join('、')}を中心に、現場起点の業務改善と仕組み化を推進。${tot?`記録した改善施策の合計で、年間約${fmt(tot)}時間の業務時間を創出（自己計測ベース）。`:''}\n\n## 主な実績（STAR形式）\n`;
+ const p=S.profile||{};
+ const profLines=[];
+ if(p.companyType)profLines.push(`- 事業・業界：${oneLine(p.companyType)}`);
+ if(p.period)profLines.push(`- 在籍期間：${oneLine(p.period)}`);
+ if(p.role)profLines.push(`- 役職・役割：${oneLine(p.role)}`);
+ if(p.scale)profLines.push(`- 担当規模：${oneLine(p.scale)}`);
+ if(p.summary)profLines.push(`- 担当業務概要：${oneLine(p.summary)}`);
+ const profSec=profLines.length?`\n## 現職プロフィール\n${profLines.join('\n')}\n`:'';
+ let md=`# 職務経歴書\n\n作成日：${today()}　対象記録：${logs.length}件（${logs[0].date}〜${logs[logs.length-1].date}）\n${profSec}\n## 職務要約\n${groups.slice(0,3).map(([id])=>CMAP[id].mt).join('、')}を中心に、現場起点の業務改善と仕組み化を推進。${tot?`記録した改善施策の合計で、年間約${fmt(tot)}時間の業務時間を創出（自己計測ベース）。`:''}\n\n## 主な実績（STAR形式）\n`;
  groups.forEach(([id,ls],i)=>{
   md+=`\n### ${i+1}. ${CMAP[id].mt}\n`;
   ls.forEach(l=>{const r=roiOf(l);
@@ -251,7 +259,7 @@ function importData(text){
  if(!arr){UI.msg={t:'CareerLogのバックアップ形式ではありません。',c:'err'};return render();}
  const logs=arr.map(norm).filter(Boolean);
  if(!logs.length){UI.msg={t:'読み取れる記録が0件でした。',c:'err'};return render();}
- S.logs=logs;S.src='import';UI.jobRes=null;UI.imp='';save();
+ S.logs=logs;if(d&&d.profile&&typeof d.profile==='object')S.profile=d.profile;S.src='import';UI.jobRes=null;UI.imp='';save();
  UI.msg={t:`${logs.length}件の記録を読み込みました。上のタブから出力できます。`,c:'ok'};render();
 }
 function demoLogs(){

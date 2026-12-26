@@ -215,34 +215,44 @@ details.play li{margin-bottom:4px}
 .cpick-item.blank{background:var(--waw);border-color:#fde68a}
 
 /* ドット絵マイキャラ＆キャラクリエイター */
-.px-frame{position:relative;width:62px;height:62px;border-radius:12px;background:radial-gradient(circle at 50% 35%,#312e81 0%,#0f172a 85%);border:2px solid #818cf8;display:grid;place-items:center;flex:none;cursor:pointer;padding:0;overflow:hidden;box-shadow:inset 0 0 12px rgba(99,102,241,.45),0 2px 6px rgba(0,0,0,.35);transition:transform .12s,border-color .15s}
-.px-frame:hover{transform:scale(1.05);border-color:#fde047}
-.px-frame .px-edit{position:absolute;right:2px;bottom:2px;background:rgba(15,23,42,.82);color:#fde047;font-size:10px;padding:0 4px;border-radius:4px;line-height:1.4;font-weight:700}
+.px-frame{position:relative;width:96px;height:96px;border-radius:16px;background:radial-gradient(circle at 50% 35%,#312e81 0%,#0f172a 85%);border:2.5px solid #818cf8;display:grid;place-items:center;flex:none;cursor:pointer;padding:0;overflow:hidden;box-shadow:inset 0 0 16px rgba(99,102,241,.5),0 3px 10px rgba(0,0,0,.4);transition:transform .12s,border-color .15s}
+.px-frame:hover{transform:scale(1.04);border-color:#fde047}
+.px-frame .px-edit{position:absolute;right:4px;bottom:4px;background:rgba(15,23,42,.85);color:#fde047;font-size:11px;padding:1px 6px;border-radius:6px;line-height:1.4;font-weight:700}
 .px-svg{display:block;image-rendering:pixelated;image-rendering:crisp-edges}
 .px-bob{animation:pxBob .9s steps(2,end) infinite}
-@keyframes pxBob{0%{transform:translateY(0)}50%{transform:translateY(-2px)}100%{transform:translateY(0)}}
+@keyframes pxBob{0%{transform:translateY(0)}50%{transform:translateY(-3px)}100%{transform:translateY(0)}}
 .px-spark{animation:pxSpark 1.4s ease-in-out infinite}
 @keyframes pxSpark{0%,100%{opacity:.35}50%{opacity:1}}
 .px-sil{filter:brightness(0) saturate(0) opacity(.35)}
 
 .dq-stage{display:flex;justify-content:center;align-items:center;gap:14px;padding:10px 0 4px}
-.dq-ava{width:96px;height:96px;border-radius:12px;background:radial-gradient(circle,#1e1b4b,#020617);border:2px solid #fbbf24;display:grid;place-items:center}
-.dq-arrow{font-size:24px;color:#fde047;font-weight:900}
+.dq-ava{width:128px;height:128px;border-radius:16px;background:radial-gradient(circle,#1e1b4b,#020617);border:2.5px solid #fbbf24;display:grid;place-items:center}
+.dq-arrow{font-size:26px;color:#fde047;font-weight:900}
 
-.cc-stage{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#0f172a,#1e1b4b);color:#fff;border-radius:14px;padding:14px;margin-bottom:14px;border:2px solid #4338ca;flex-wrap:wrap}
-.cc-box{width:112px;height:112px;border-radius:14px;background:radial-gradient(circle at 50% 35%,#312e81,#020617);border:2px solid #fbbf24;display:grid;place-items:center;flex:none}
+.cc-stage{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#0f172a,#1e1b4b);color:#fff;border-radius:14px;padding:16px;margin-bottom:14px;border:2px solid #4338ca;flex-wrap:wrap}
+.cc-box{width:156px;height:156px;border-radius:16px;background:radial-gradient(circle at 50% 35%,#312e81,#020617);border:2.5px solid #fbbf24;display:grid;place-items:center;flex:none}
 .cc-sec{margin-bottom:12px}
 .cc-sec .lb{font-size:13px;margin-bottom:6px}
 .swatches{display:flex;gap:8px;flex-wrap:wrap}
 .swatch{width:32px;height:32px;border-radius:50%;border:2px solid #cbd5e1;padding:0;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
 .swatch.on{border-color:#0f172a;box-shadow:0 0 0 3px #818cf8;transform:scale(1.1)}
-.evo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px;margin-top:8px}
-.evo-card{border:1px solid var(--line);border-radius:12px;padding:8px;text-align:center;background:#f8fafc;font-size:12px}
+.evo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:10px;margin-top:8px}
+.evo-card{border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center;background:#f8fafc;font-size:12px}
 .evo-card.on{background:#fff;border-color:#a5b4fc}
 .evo-card.cur{background:var(--goldw);border:2px solid #f59e0b}
-.evo-card .evo-ava{width:64px;height:64px;margin:0 auto 4px;border-radius:10px;background:radial-gradient(circle,#1e1b4b,#0f172a);display:grid;place-items:center}
+.evo-card .evo-ava{width:92px;height:92px;margin:0 auto 6px;border-radius:12px;background:radial-gradient(circle,#1e1b4b,#0f172a);display:grid;place-items:center}
 .evo-card b{display:block;font-size:12px;color:var(--tx)}
-.av-me{width:30px;height:30px;border-radius:50%;background:#1e1b4b;border:1.5px solid #818cf8;display:grid;place-items:center;flex:none;overflow:hidden}
+.av-me{width:40px;height:40px;border-radius:50%;background:#1e1b4b;border:2px solid #818cf8;display:grid;place-items:center;flex:none;overflow:hidden}
+
+/* 職務経歴AIサポート */
+.ai-box{background:linear-gradient(135deg,#eef2ff 0%,#f0f9ff 100%);border:1.5px solid #a5b4fc;border-radius:12px;padding:13px;margin:12px 0}
+.ai-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.ai-stars{font-size:15px;font-weight:800;color:#4338ca}
+.ai-tips{margin:6px 0 0;padding-left:18px;font-size:13px;color:var(--sub)}
+.ai-tips li{margin-bottom:4px}
+.star-preview{background:#fff;border:1px solid #c7d2fe;border-radius:10px;padding:12px;font-size:13px;white-space:pre-wrap;line-height:1.65;color:var(--tx);margin-top:8px}
+.tl-item{border-left:3px solid var(--acc);padding:6px 0 6px 12px;margin-bottom:10px}
+.tl-date{font-size:12px;font-weight:700;color:var(--acc2)}
 
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:90vw;text-align:center}
 #toast.show{opacity:1}
@@ -572,10 +582,104 @@ function renderAvatarSVG(av,lv=1,size=56,opts={}){
  return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 20 20" shape-rendering="crispEdges" aria-hidden="true">${body}${fx?`<g class="px-spark">${fx}</g>`:''}</svg>`;
 }
 
+/* ---------- 職務経歴AIサポート用マスタ＆内蔵AIコーチ ---------- */
+const DEFAULT_PROFILE={companyType:'',period:'',role:'',scale:'',summary:''};
+const HIST_TEMPLATES=[
+ {id:'h1',label:'⚙️ 事務・集計の効率化',comp:'C-01',week:'2',issue:'手作業の集計・転記に毎月多くの時間がかかりミスも起きていた',action:'業務手順を棚卸しし、スプレッドシート／GAS等で自動化・テンプレート化を構築した',reaction:'作業時間を月◯時間削減し、転記ミスをほぼゼロにできた'},
+ {id:'h2',label:'👥 新人・スタッフ育成',comp:'C-04',week:'3',issue:'新人スタッフの立ち上がりに時間がかかり、同じ質問が繰り返されていた',action:'頻出質問を整理し、誰でも同じ手順で動ける3行マニュアルと初期研修フローを作成した',reaction:'新人1人あたりの独り立ち期間を短縮し、定着率が改善した'},
+ {id:'h3',label:'📈 継続率・売上改善',comp:'C-02',week:'4',issue:'退会・解約の兆候を事前に把握できず、目標数値の達成に課題があった',action:'欠席や進捗から予兆指標を設定し、先回り面談と週次KPI確認の仕組みを導入した',reaction:'対象期間の継続率が前年比＋◯%改善し、目標を達成した'},
+ {id:'h4',label:'🤝 顧客・保護者対応',comp:'C-06',week:'3',issue:'顧客とのコミュニケーションが属人化し、満足度にばらつきがあった',action:'面談ヒアリングシートと定期フォローの基準を整備し、要望を先回りして提案した',reaction:'顧客満足度・紹介件数が増え、継続利用につながった'},
+ {id:'h5',label:'🏢 複数拠点・横展開',comp:'C-05',week:'3',issue:'他拠点でも同じ運営課題が起きており、ノウハウが共有されていなかった',action:'自拠点で成果が出た仕組みを標準化し、近隣◯拠点へ展開・導入支援を行った',reaction:'複数拠点で同様の業務改善が定着し、エリア全体の生産性が向上した'},
+ {id:'h6',label:'🚀 新企画・イベント推進',comp:'C-07',week:'2',issue:'新規顧客の接点づくりや季節講習の参加率に伸び悩みがあった',action:'ターゲット別の体験イベント／新講座を企画し、集客から運営まで一貫して推進した',reaction:'参加者が目標比◯%を達成し、新規契約の増加に貢献した'},
+ {id:'h7',label:'💰 収支・シフト最適化',comp:'C-08',week:'4',issue:'繁忙期と閑散期でシフト過不足や人件費のムダが発生していた',action:'時間帯別の稼働データを分析し、配置基準とシフト作成ルールを見直した',reaction:'サービス品質を維持しながら月◯時間分の工数・コストを最適化した'},
+ {id:'h8',label:'🛡️ トラブル予防・折衝',comp:'C-13',week:'3',issue:'クレームや個人情報管理の対応手順が担当者任せになっていた',action:'想定リスクを洗い出して初動対応ルールと関係者への報告フローを整備した',reaction:'重大トラブルゼロを継続し、本部・現場双方から信頼を得た'}
+];
+const BIZ_REPL=[
+ ['退会予兆面談','解約予兆の先回り顧客面談'],['Comiru','顧客管理SaaS'],['GAS','業務自動化スクリプト（GAS）'],
+ ['教室長','拠点責任者'],['室長','拠点責任者'],['講師アルバイト','アルバイトスタッフ'],['バイト講師','アルバイトスタッフ'],
+ ['アルバイト','アルバイトスタッフ'],['バイト','アルバイトスタッフ'],['教習所','地域事業者（自動車教習所）'],
+ ['私立高校','地域教育機関（私立高校）'],['保護者','顧客（保護者）'],['生徒','受講者'],['教室','拠点'],
+ ['講師','スタッフ'],['退会','解約'],['入塾','新規契約'],['塾','教育サービス事業']
+];
+const BIZ_RE=new RegExp(BIZ_REPL.map(x=>x[0]).sort((a,b)=>b.length-a.length).join('|'),'g');
+const BIZ_MAP=Object.fromEntries(BIZ_REPL);
+const toBizTone=s=>String(s||'').replace(BIZ_RE,m=>BIZ_MAP[m]);
+
+function newHistDraft(){
+ const d=today();
+ return {ym:d.slice(0,7),title:'',comps:['',''],weekType:'2',issue:'',action:'',reaction:'',wall:'',invest:'',monthly:'',manual:false,bizMode:true};
+}
+let R=newHistDraft();
+
+function coachEvaluate(r){
+ let pts=0;const tips=[],good=[];
+ if(r.action.trim().length>=15){pts+=25;good.push('行動内容が具体的');}
+ else tips.push('「何を使って・どう変えたか」をもうひとこと具体化すると説得力が上がります');
+ if(r.issue.trim().length>=8){pts+=20;good.push('課題・背景（S）あり');}
+ else tips.push('「なぜ取り組んだか（例：毎月◯時間かかっていた等）」を1行足すと課題解決力が伝わります');
+ if(r.reaction.trim().length>=8){pts+=20;good.push('結果・反応（R）あり');}
+ else tips.push('「取り組んだ結果どう変わったか・周囲の反応」を入れるとSTAR形式が完成します');
+ if(hasQuant(r.action+' '+r.reaction+' '+r.issue)||roiOf(r)){pts+=20;good.push('定量・数字あり');}
+ else tips.push('目安でOKなので数字（例：月3時間短縮、＋5%、スタッフ10名対象）を入れると書類通過率が上がります');
+ if(r.wall.trim().length>=8){pts+=15;good.push('壁の突破あり（面接最強）');}
+ else tips.push('「反対意見や大変だった工夫」を1行足すと、面接の深掘り対策まで完璧になります');
+ const stars=pts>=80?'★★★ 書類通過レベル！':pts>=50?'★★☆ あとひと押しで強力！':'★☆☆ たたき台（下のヒントで強化）';
+ return {pts,stars,tips:tips.slice(0,3),good};
+}
+
+function buildStarPreview(r){
+ const fn=s=>r.bizMode?toBizTone(s):s;
+ const c0=r.comps[0]?CMAP[r.comps[0]].mt:'（入力内容から自動判定）';
+ const roi=roiOf(r);
+ const roiTxt=roi?`（年間約${fmt(roi.annual)}時間創出・投資${fmt(roi.inv)}h）`:'';
+ return `【${r.ym||'時期未設定'}】${r.title?fn(r.title)+'｜':''}${c0}\n・状況/課題（S/T）：${fn(r.issue)||'（入力すると自動で入ります）'}\n・行動/工夫（A）：${fn(r.action)||'（入力すると自動で入ります）'}\n・成果/変化（R）：${fn(r.reaction)||'（入力すると自動で入ります）'}${roiTxt}${r.wall?`\n・困難と突破：${fn(r.wall)}`:''}`;
+}
+
+function buildAiInterviewPrompt(){
+ const p=S.profile||DEFAULT_PROFILE;
+ const rpg=computeRPG();
+ const blanks=COMPS.filter(c=>rpg.compExp[c.id]===0).slice(0,5).map(c=>`${c.id} ${c.mt}（${c.ft}）`).join('\n- ');
+ const existing=S.logs.slice(-8).map(l=>`- [${l.date}] (${l.comps.join(',')}) ${l.action} → ${l.reaction}`).join('\n')||'（まだ記録なし）';
+ return `あなたは転職市場に詳しいプロのキャリアアドバイザーです。
+私が今の会社で過去にやってきた仕事を棚卸しし、職務経歴書で高く評価される実績（STAR形式）として言語化するサポートをしてください。
+
+【現在のプロフィール】
+- 事業・業界：${p.companyType||'未設定'}
+- 在籍期間：${p.period||'未設定'}
+- 役職・役割：${p.role||'未設定'}
+- 担当規模：${p.scale||'未設定'}
+
+【すでに記録済みの実績】
+${existing}
+
+【まだ記録が少なく、掘り起こしたい市場価値スキル】
+- ${blanks||'全15分野に記録あり'}
+
+【お願いしたいこと】
+1. まずは私に1問ずつ、答えやすい質問をして過去の仕事エピソードを掘り起こしてください（実名や機密売上は伏せて割合・時間で聞きます）。
+2. エピソードがまとまったら、最後は以下のJSON形式でも出力してください（そのままCareerLogアプリに取り込みます）。
+
+\`\`\`json
+{
+  "logs": [
+    {
+      "date": "2024-06-01",
+      "weekType": "2",
+      "comps": ["C-01"],
+      "issue": "課題・背景",
+      "action": "具体的な行動・工夫",
+      "reaction": "定量成果や現場の反応",
+      "wall": "苦労した壁と突破工夫"
+    }
+  ]
+}
+\`\`\``;
+}
+
 /* ---------- 状態と保存 ---------- */
 const KEY='careerlog_v1';let storageOK=true;
-let S={logs:[],quests:[],avatar:Object.assign({},DEFAULT_AVATAR),set:{internal:false,view:'both',site:'station',lastBackup:'',sound:true,inputMode:'chat'},cnt:{since:0,dis:0},gam:{questsDone:0}};
-const UI={tab:1,fc:'',q:'',nav:null,del:null,imp:'',reset:false,msg:null,showSrc:false,micOn:false,randomQuest:null,ccLv:null};
+let S={logs:[],quests:[],avatar:Object.assign({},DEFAULT_AVATAR),profile:Object.assign({},DEFAULT_PROFILE),set:{internal:false,view:'both',site:'station',lastBackup:'',sound:true,inputMode:'chat'},cnt:{since:0,dis:0},gam:{questsDone:0}};
+const UI={tab:1,fc:'',q:'',nav:null,del:null,imp:'',aiImp:'',aiMsg:null,reset:false,msg:null,showSrc:false,micOn:false,randomQuest:null,ccLv:null};
 function newDraft(){return {id:null,date:today(),weekType:'1',comps:['',''],issue:'',action:'',reaction:'',wall:'',invest:'',monthly:'',manual:false,from:''};}
 let draft=newDraft();
 function newChat(kind='done'){
@@ -607,6 +711,7 @@ function load(){
     S.logs=d.logs.map(normalizeLog).filter(Boolean);
     if(Array.isArray(d.quests))S.quests=d.quests.map(normalizeQuest).filter(Boolean);
     if(d.avatar&&typeof d.avatar==='object')Object.assign(S.avatar,d.avatar);
+    if(d.profile&&typeof d.profile==='object')Object.assign(S.profile,d.profile);
     Object.assign(S.set,d.set||{});
     Object.assign(S.cnt,d.cnt||{});
     Object.assign(S.gam,d.gam||{});
@@ -734,7 +839,7 @@ function renderHero(){
  area.innerHTML=`<div class="hero">
   <div class="hero-top">
    <div class="hero-lv">
-    <button type="button" class="px-frame" data-act="openAvatar" title="マイキャラ作成・進化図鑑を開く">${renderAvatarSVG(S.avatar,r.lvInfo.lv,54,{bob:true})}<span class="px-edit">編集</span></button>
+    <button type="button" class="px-frame" data-act="openAvatar" title="マイキャラ作成・進化図鑑を開く">${renderAvatarSVG(S.avatar,r.lvInfo.lv,84,{bob:true})}<span class="px-edit">編集</span></button>
     <div>
      <div class="row" style="gap:6px"><span class="lv-badge">Lv.${r.lvInfo.lv}</span><span class="hero-title">${esc(avName)}</span></div>
      <div class="hero-sub">${esc(r.title)} ・ ${r.covered}/15分野 ・ ${r.totalExp} EXP</div>
@@ -766,10 +871,10 @@ function renderHead(){
  renderHero();
  renderBadge();
  $('#viewSeg').innerHTML=[['both','両方（市場×現場）'],['market',L('求人サイト基準')],['field','自職場基準']].map(([k,t])=>`<button data-act="view" data-v="${k}" class="${S.set.view===k?'on':''}">${esc(t)}</button>`).join('');
- $('#tabs').innerHTML=['💬 かんたん記録','⚔️ ステータス＆攻略','💾 データ管理'].map((n,i)=>`<button data-act="tab" data-v="${i+1}" class="${UI.tab===i+1?'on':''}">${n}</button>`).join('');
+ $('#tabs').innerHTML=['💬 週次記録','📜 '+L('職務経歴')+'AI','⚔️ ステータス','💾 データ管理'].map((n,i)=>`<button data-act="tab" data-v="${i+1}" class="${UI.tab===i+1?'on':''}">${esc(n)}</button>`).join('');
  renderBanner();
 }
-function renderAll(){renderHead();[renderTab1,renderTab2,renderTab3][UI.tab-1]();}
+function renderAll(){renderHead();[renderTab1,renderTabResume,renderTab2,renderTab3][UI.tab-1]();}
 
 /* ---------- タブ1：チャット入力 ＆ 詳細フォーム ＆ ログ ---------- */
 const NOTICE='<div class="notice">※実名・具体的な売上金額は書かず「継続率＋5%」「月3時間削減」など割合・時間で入力してください</div>';
@@ -879,7 +984,7 @@ function renderChatArea(){
   }
  }else if(C.step==='done'){
   chips=`<button class="chip pr" data-act="chatReset">➕ もう1件記録する</button>
-   <button class="chip ok" data-act="tab" data-v="2">⚔️ ステータスを見る</button>`;
+   <button class="chip ok" data-act="tab" data-v="3">⚔️ ステータスを見る</button>`;
  }
 
  return `<section class="chat-shell">
@@ -894,7 +999,7 @@ function renderChatArea(){
     <button class="btn s" data-act="bulk">🗂 一括</button>
    </div>
   </div>
-  <div class="chat-feed" id="chatFeed">${msgs.map(m=>`<div class="msg ${m.who}">${m.who==='bot'?'<div class="av">🧭</div>':(!S.set.internal?`<div class="av-me">${renderAvatarSVG(S.avatar,rpg.lvInfo.lv,26)}</div>`:'')}<div class="bub">${m.html}</div></div>`).join('')}</div>
+  <div class="chat-feed" id="chatFeed">${msgs.map(m=>`<div class="msg ${m.who}">${m.who==='bot'?'<div class="av">🧭</div>':(!S.set.internal?`<div class="av-me">${renderAvatarSVG(S.avatar,rpg.lvInfo.lv,34)}</div>`:'')}<div class="bub">${m.html}</div></div>`).join('')}</div>
   <div class="chat-dock">
    ${chips?`<div class="chips">${chips}</div>`:''}
    ${composer}
@@ -1015,8 +1120,8 @@ function showLevelUpModal(d){
   lines.push(`<div class="dq-line"><b>🏅 バッジ解放</b><span>${b.i} ${esc(b.n)}</span></div>`);
  });
  const stage=evolved
-  ?`<div class="dq-stage"><div class="dq-ava">${renderAvatarSVG(S.avatar,d.before.lvInfo.lv,80)}</div><div class="dq-arrow">➡</div><div class="dq-ava">${renderAvatarSVG(S.avatar,d.after.lvInfo.lv,84,{bob:true})}</div></div>`
-  :`<div class="dq-stage"><div class="dq-ava">${renderAvatarSVG(S.avatar,d.after.lvInfo.lv,84,{bob:true})}</div></div>`;
+  ?`<div class="dq-stage"><div class="dq-ava">${renderAvatarSVG(S.avatar,d.before.lvInfo.lv,112)}</div><div class="dq-arrow">➡</div><div class="dq-ava">${renderAvatarSVG(S.avatar,d.after.lvInfo.lv,116,{bob:true})}</div></div>`
+  :`<div class="dq-stage"><div class="dq-ava">${renderAvatarSVG(S.avatar,d.after.lvInfo.lv,116,{bob:true})}</div></div>`;
  const headline=evolved?`★ CLASS EVOLUTION !! ★`:d.after.lvInfo.lv>d.before.lvInfo.lv?`★ LEVEL UP !! ★`:`★ SKILL LEVEL UP !! ★`;
  const msg=evolved
   ?`${avName}は レベル ${d.after.lvInfo.lv} に あがり\n「${d.after.title}」へ しんかした！`
@@ -1097,7 +1202,122 @@ function bulkRun(){
  $('#bulkRes').innerHTML=`<div class="res ${ok?'ok':'err'}">${ok}件を登録しました。${fb?`（自動判定できなかった${fb}件は仮に C-01 にしています）`:''}${ng.length?'\n登録しなかった行：\n'+ng.map(esc).join('\n'):''}</div>`;
 }
 
-/* ---------- タブ2：ステータス＆攻略（空白分野ナビ＋バッジ＋プレイブック） ---------- */
+/* ---------- タブ2：職務経歴AIサポート（過去実績の棚卸し） ---------- */
+function renderTabResume(){
+ const p=S.profile||DEFAULT_PROFILE;
+ const tl=[...S.logs].sort((a,b)=>a.date.localeCompare(b.date)||a.createdAt-b.createdAt);
+ $('#main').innerHTML=`<section class="card">
+  <div class="head"><h2>🏢 現職プロフィール（${esc(L('職務経歴書'))}の基本情報）</h2><span class="pill ok">自動保存・出力アプリ連動</span></div>
+  <p class="mu" style="margin-top:0">ここで入れた内容は、出力アプリ（<code>output.html</code>）の${esc(L('職務経歴書'))}に自動で反映されます（実社名は伏せてもOK）。</p>
+  <div class="g2">
+   <div class="f"><label class="lb" for="pComp">業界・事業内容</label><input type="text" id="pComp" data-prof="companyType" value="${esc(p.companyType)}" placeholder="例：教育サービス事業（個別指導塾の運営）"></div>
+   <div class="f"><label class="lb" for="pPeriod">在籍期間</label><input type="text" id="pPeriod" data-prof="period" value="${esc(p.period)}" placeholder="例：2021年4月 〜 現在"></div>
+   <div class="f"><label class="lb" for="pRole">役職・主な役割</label><input type="text" id="pRole" data-prof="role" value="${esc(p.role)}" placeholder="例：拠点責任者（教室長）／業務改善推進"></div>
+   <div class="f"><label class="lb" for="pScale">担当規模・マネジメント規模</label><input type="text" id="pScale" data-prof="scale" value="${esc(p.scale)}" placeholder="例：アルバイトスタッフ15名・受講者120名規模"></div>
+  </div>
+  <div class="f" style="margin-bottom:0"><label class="lb" for="pSum">担当業務の概要（任意・2〜3行）</label><textarea id="pSum" data-prof="summary" rows="2" placeholder="例：拠点運営全般、KPI管理（継続率・在籍数）、新人スタッフ育成、GASを用いた業務DX化を担当">${esc(p.summary)}</textarea></div>
+ </section>
+
+ <section class="card">
+  <div class="head"><h2>🤖 過去の仕事をAIサポートで${esc(L('職務経歴書'))}に記入</h2><button class="btn s" data-act="hClear">🔄 入力をクリア</button></div>
+  <p class="mu" style="margin-top:0"><b>Step1：</b>近い仕事テーマを1タップすると、たたき台が入ります。そのまま自分の経験に書き換えてください。</p>
+  <div class="chips" style="margin-bottom:12px">${HIST_TEMPLATES.map(t=>`<button type="button" class="chip sub" data-act="hTpl" data-id="${t.id}">${esc(t.label)}</button>`).join('')}</div>
+  <div class="g2">
+   <div class="f"><label class="lb" for="hYm">いつ頃の経験？（年月）</label><input type="month" id="hYm" data-hist="ym" value="${esc(R.ym)}"></div>
+   <div class="f"><label class="lb" for="hTitle">エピソードの見出し（任意）</label><input type="text" id="hTitle" data-hist="title" value="${esc(R.title)}" placeholder="例：月末集計のGAS自動化プロジェクト"></div>
+  </div>
+  <div class="f"><label class="lb" for="hIssue">① 課題・背景（なぜそれをやったか）</label><textarea id="hIssue" data-hist="issue" rows="2" placeholder="例：手作業の集計・転記に毎月6時間かかりミスも頻発していた">${esc(R.issue)}</textarea></div>
+  <div class="f"><label class="lb" for="hAction">② 具体的な行動・工夫<em class="req">必須</em></label><textarea id="hAction" data-hist="action" rows="3" placeholder="例：手順を棚卸しし、スプレッドシートとGASで自動集計・連絡文作成ツールを作成した">${esc(R.action)}</textarea></div>
+  <div class="f"><label class="lb" for="hReaction">③ 成果・現場の変化（数字や声があると強い！）</label><textarea id="hReaction" data-hist="reaction" rows="2" placeholder="例：作業時間を月4.5時間削減。講師から「ミスが減って助かる」と好評を得た">${esc(R.reaction)}</textarea></div>
+  <details class="acc" ${R.wall||R.invest||R.monthly?'open':''}><summary>🧗 苦労した壁・時短ROIを追加（任意・入れると面接最強＆高EXP）</summary><div class="accb">
+   <div class="f"><label class="lb" for="hWall">苦労した壁・反対意見と突破工夫</label><textarea id="hWall" data-hist="wall" rows="2" placeholder="例：ベテランから反対されたが、1か月並行運用して差分ゼロを一緒に確認し定着させた">${esc(R.wall)}</textarea></div>
+   <div class="g2"><div class="f"><label class="lb" for="hInv">準備・投資時間(h)</label><input type="number" id="hInv" min="0" step="0.5" inputmode="decimal" data-hist="invest" value="${esc(R.invest)}" placeholder="例：6"></div>
+   <div class="f"><label class="lb" for="hMo">月の削減時間(h/月)</label><input type="number" id="hMo" min="0" step="0.5" inputmode="decimal" data-hist="monthly" value="${esc(R.monthly)}" placeholder="例：4.5"></div></div>
+  </div></details>
+  <div class="cls"><div class="row" style="margin-bottom:6px"><strong style="font-size:13px">該当する市場価値スキル（自動判定）</strong><button type="button" class="btn s" data-act="hRecl">🔄 再判定</button></div>
+  <div class="g2"><div><label class="lb">主分野</label><select data-hbc="0">${compOpts(R.comps[0],'自動判定／選択')}</select></div><div><label class="lb">副分野（任意）</label><select data-hbc="1">${compOpts(R.comps[1],'なし')}</select></div></div></div>
+  <div class="ai-box" id="aiCoachBox"></div>
+  <div class="row"><button class="btn pr l" id="hSaveBtn" data-act="hSave">✅ ${esc(L('職務経歴'))}ログとして登録（＋経験値UP！）</button><span class="mu" id="hSaveNote"></span></div>
+ </section>
+
+ <section class="card">
+  <div class="head"><h2>✨ 外部AI（Gemini / ChatGPT / Claude等）と対話してまとめて作る</h2></div>
+  <p class="mu" style="margin-top:0">「頭の中を会話しながら全部引き出してほしい！」という時は、下の専用プロンプトをコピーして AI に送ると、あなた専属のキャリアアドバイザーとして 1 問ずつ質問し、取り込み用データまで作ってくれます。</p>
+  <div class="row" style="margin-bottom:12px"><button class="btn pr" data-act="copyAiPrompt">📋 AIインタビュー用プロンプトをコピー</button></div>
+  <div class="f"><label class="lb" for="aiImp">AIが作ってくれた回答（JSON または 「年月｜行動｜成果」の箇条書き）を貼り付け</label>
+  <textarea id="aiImp" rows="4" placeholder='{"logs":[{"date":"2024-06-01","comps":["C-01"],"issue":"...","action":"...","reaction":"..."}]}'>${esc(UI.aiImp)}</textarea></div>
+  <div class="row"><button class="btn pr" data-act="aiImpRun">📥 AIの出力をまとめて登録＆レベルUP</button></div>
+  ${UI.aiMsg?`<div class="res ${UI.aiMsg.c}">${esc(UI.aiMsg.t)}</div>`:''}
+ </section>
+
+ <section class="card">
+  <div class="head"><h2>📅 登録済みの${esc(L('職務経歴'))}年表（全 ${tl.length} 件）</h2><a class="btn pr s" href="output.html" data-nav="output.html">📄 出力アプリで${esc(L('職務経歴書'))}を出力 →</a></div>
+  ${tl.length?tl.map(l=>`<div class="tl-item"><div class="tl-date">${esc(l.date.slice(0,7))} ${l.comps.map((c,i)=>chip(c,i?'':'a')).join(' ')}</div><div style="font-size:14px;font-weight:600;margin-top:2px">${esc(toBizTone(l.action))}</div>${l.reaction?`<div class="mu">成果：${esc(toBizTone(l.reaction))}</div>`:''}</div>`).join(''):'<div class="empty">まだ過去実績が登録されていません。上のAIサポートやテーマチップから1件目を作ってみましょう！</div>'}
+ </section>`;
+ updateHistCoach();
+}
+
+function updateHistCoach(){
+ const box=$('#aiCoachBox');if(!box)return;
+ if(!R.manual){
+  const auto=classify(R.title+' '+R.issue+' '+R.action+' '+R.reaction);
+  if(auto.length){R.comps=[auto[0],auto[1]||''];const s0=document.querySelector('[data-hbc="0"]'),s1=document.querySelector('[data-hbc="1"]');if(s0)s0.value=R.comps[0];if(s1)s1.value=R.comps[1];}
+ }
+ const ev=coachEvaluate(R);
+ box.innerHTML=`<div class="ai-head"><span class="ai-stars">🧭 AIコーチ診断：${esc(ev.stars)}（${ev.pts}点）</span><label style="font-size:12px;display:flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="hBiz" ${R.bizMode?'checked':''}>ビジネス共通語に変換</label></div>
+ ${ev.good.length?`<div class="row" style="margin-bottom:6px">${ev.good.map(g=>`<span class="pill ok">✓ ${esc(g)}</span>`).join('')}</div>`:''}
+ ${ev.tips.length?`<ul class="ai-tips">${ev.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'<div class="mu" style="color:var(--ok);font-weight:700">✨ 完璧です！このまま職務経歴書にも面接にも使える水準です！</div>'}
+ <div class="star-preview">${esc(buildStarPreview(R))}</div>`;
+ const btn=$('#hSaveBtn'),note=$('#hSaveNote');
+ if(btn)btn.disabled=!R.action.trim();
+ if(note)note.textContent=R.action.trim()?'登録すると自動で経験値＆スキルレベルが上がります':'「② 具体的な行動・工夫」を入力すると登録できます';
+}
+
+function importAiResult(rawText){
+ const txt=String(rawText||'').trim();
+ if(!txt){UI.aiMsg={t:'AIの出力を貼り付けてください。',c:'err'};return renderTabResume();}
+ // コードブロック ```json ... ``` が含まれていれば中身を抽出
+ const m=txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
+ const cand=m?m[1].trim():txt;
+ const before=computeRPG();
+ let added=0;
+ try{
+  const parsed=JSON.parse(cand);
+  const arr=Array.isArray(parsed)?parsed:(parsed&&Array.isArray(parsed.logs)?parsed.logs:null);
+  if(arr){
+   arr.forEach((raw,i)=>{
+    const item=Object.assign({},raw);
+    if(item.date&&/^\d{4}-\d{2}$/.test(item.date))item.date+='-01';
+    if(!item.date)item.date=today();
+    if(!item.comps||!item.comps.length){const a=classify((item.issue||'')+' '+(item.action||''));item.comps=a.length?a:['C-01'];}
+    const norm=normalizeLog(Object.assign({createdAt:Date.now()+i,updatedAt:Date.now()+i},item));
+    if(norm){S.logs.push(norm);S.cnt.since++;added++;}
+   });
+  }
+ }catch(_){
+  // JSONでなければ「年月｜行動｜成果｜壁」形式として柔軟に取り込み
+  txt.split('\n').map(s=>s.trim().replace(/^[-・*]\s*/,'')).filter(Boolean).forEach((line,i)=>{
+   const {date,rest}=parseDate(line);
+   const cols=rest.split(/[｜|]/).map(s=>s.trim());
+   const action=cols[0]||'';if(!action)return;
+   const reaction=cols[1]||'',wall=cols[2]||'';
+   const a=classify(action+' '+reaction);
+   const norm=normalizeLog({date,weekType:guessWeekType(action),comps:a.length?a:['C-01'],issue:'',action,reaction,wall,createdAt:Date.now()+i,updatedAt:Date.now()+i});
+   if(norm){S.logs.push(norm);S.cnt.since++;added++;}
+  });
+ }
+ if(!added){UI.aiMsg={t:'取り込める実績が見つかりませんでした。JSON または「2024-06 やったこと｜成果」の形で貼り付けてください。',c:'err'};return renderTabResume();}
+ save();UI.aiImp='';
+ const after=computeRPG();
+ UI.aiMsg={t:`🎉 ${added}件の過去実績を取り込みました！（+${after.totalExp-before.totalExp} EXP 獲得）`,c:'ok'};
+ renderAll();
+ if(!S.set.internal&&after.lvInfo.lv>before.lvInfo.lv){
+  playSfx('levelup');
+  showLevelUpModal({before,after,gain:after.totalExp-before.totalExp,compUps:[],newBadges:after.badges.filter((b,i)=>b.ok&&!before.badges[i].ok)});
+ }else playSfx('exp');
+}
+
+/* ---------- タブ3：ステータス＆攻略（空白分野ナビ＋バッジ＋プレイブック） ---------- */
 function renderTab2(){
  const rpg=computeRPG(),ct=counts();
  const blanks=COMPS.filter(c=>rpg.compExp[c.id]===0);
@@ -1121,7 +1341,7 @@ function renderTab2(){
   <div class="evo-grid">${RANKS.map(([min,name],i)=>{
    const unlocked=rpg.lvInfo.lv>=min,isCur=i===curTier;
    return `<div class="evo-card ${isCur?'cur':unlocked?'on':''}">
-    <div class="evo-ava">${renderAvatarSVG(S.avatar,min,56,{bob:isCur,sil:!unlocked})}</div>
+    <div class="evo-ava">${renderAvatarSVG(S.avatar,min,80,{bob:isCur,sil:!unlocked})}</div>
     <b>Lv.${min}${i===RANKS.length-1?'+':''}</b>
     <span>${unlocked?esc(name):'？？？'}</span>
    </div>`;
@@ -1157,9 +1377,9 @@ function transfer(compId,title,steps,week){
  toast('転記しました。やってみた後の「反応」を書いて保存しましょう');
 }
 
-/* ---------- タブ3：データ管理 ---------- */
-function backupJSON(){return JSON.stringify({app:'CareerLog',version:1,exportedAt:new Date().toISOString(),logs:S.logs,quests:S.quests,avatar:S.avatar},null,2);}
-function markBackup(){S.cnt.since=0;S.cnt.dis=0;S.set.lastBackup=new Date().toLocaleString('ja-JP');save();renderBanner();if(UI.tab===3)renderTab3();}
+/* ---------- タブ4：データ管理 ---------- */
+function backupJSON(){return JSON.stringify({app:'CareerLog',version:1,exportedAt:new Date().toISOString(),logs:S.logs,quests:S.quests,avatar:S.avatar,profile:S.profile},null,2);}
+function markBackup(){S.cnt.since=0;S.cnt.dis=0;S.set.lastBackup=new Date().toLocaleString('ja-JP');save();renderBanner();if(UI.tab===4)renderTab3();}
 function download(name,text,type){
  try{const url=URL.createObjectURL(new Blob([text],{type:type||'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('ダウンロードを開始しました');return true;}
  catch(e){toast('この画面ではダウンロードできません。「コピー」をお使いください');return false;}
@@ -1177,6 +1397,7 @@ function importData(text){
   if(i<0){S.logs.push(l);add++;}else if(l.updatedAt>S.logs[i].updatedAt){S.logs[i]=l;upd++;}else keep++;});
  if(d&&Array.isArray(d.quests)){d.quests.map(normalizeQuest).filter(Boolean).forEach(q=>{if(!S.quests.some(x=>x.id===q.id))S.quests.push(q);});}
  if(d&&d.avatar&&typeof d.avatar==='object')Object.assign(S.avatar,d.avatar);
+ if(d&&d.profile&&typeof d.profile==='object')Object.assign(S.profile,d.profile);
  save();UI.msg={t:`復元しました：追加 ${add}件 / 更新 ${upd}件 / 保持 ${keep}件${bad?` / 読取不可 ${bad}件`:''}`,c:'ok'};
  UI.imp='';renderAll();
 }
@@ -1262,7 +1483,7 @@ function openAvatarCreator(){
  const isReal=prevLv===rpg.lvInfo.lv;
  openModal(`<div class="head"><h2>🎨 マイキャラ作成＆進化プレビュー</h2><button class="x" data-act="closeModal">✕</button></div>
  <div class="cc-stage">
-  <div class="cc-box">${renderAvatarSVG(a,prevLv,96,{bob:true})}</div>
+  <div class="cc-box">${renderAvatarSVG(a,prevLv,140,{bob:true})}</div>
   <div style="flex:1;min-width:180px">
    <div class="row" style="margin-bottom:4px"><span class="lv-badge">Lv.${prevLv}</span><b style="font-size:16px">${esc(a.name||'ゆうしゃ')}</b></div>
    <div style="font-size:13px;color:#c7d2fe">${esc(rankTitle(prevLv))}${isReal?'（現在の姿）':'（進化プレビュー）'}</div>
@@ -1476,6 +1697,29 @@ const ACT={
  },
  avPreviewLv:d=>{UI.ccLv=+d.v;playSfx('tap');openAvatarCreator();},
  avSaveClose:()=>{UI.ccLv=null;save();closeModal();renderAll();playSfx('exp');toast('マイキャラを保存しました！');},
+ hTpl:d=>{
+  const t=HIST_TEMPLATES.find(x=>x.id===d.id);if(!t)return;
+  R.comps=[t.comp,''];R.weekType=t.week;R.issue=t.issue;R.action=t.action;R.reaction=t.reaction;R.manual=false;
+  playSfx('tap');renderTabResume();toast('たたき台を入れました！自分の数字や内容に書き換えてください');
+ },
+ hClear:()=>{R=newHistDraft();renderTabResume();},
+ hRecl:()=>{R.manual=false;updateHistCoach();toast('市場価値スキルを再判定しました');},
+ hSave:()=>{
+  if(!R.action.trim()){toast('「② 具体的な行動・工夫」を入力してください');return;}
+  const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>=0?n:null;};
+  const dt=/^\d{4}-\d{2}$/.test(R.ym)?R.ym+'-01':today();
+  const auto=classify(R.title+' '+R.issue+' '+R.action+' '+R.reaction);
+  const c0=R.comps[0]||auto[0]||'C-01';
+  const c1=R.comps[1]&&R.comps[1]!==c0?R.comps[1]:(auto.find(x=>x!==c0)||'');
+  const fn=s=>R.bizMode?toBizTone(s.trim()):s.trim();
+  const actText=(R.title.trim()?`【${fn(R.title)}】`:'')+fn(R.action);
+  const rec={date:dt,weekType:R.weekType||guessWeekType(actText),comps:[c0,c1].filter(Boolean),issue:fn(R.issue),action:actText,reaction:fn(R.reaction),wall:fn(R.wall),invest:num(R.invest),monthly:num(R.monthly)};
+  commitNewLog(rec);
+  R=newHistDraft();
+  renderAll();
+ },
+ copyAiPrompt:async()=>{if(await copyText(buildAiInterviewPrompt()))toast('AIインタビュー用プロンプトをコピーしました！GeminiやChatGPTにそのまま貼り付けてください');},
+ aiImpRun:()=>importAiResult(UI.aiImp),
  srcDl:()=>download('index.html',APP_SRC,'text/html'),
  srcCopy:async()=>{if(await copyText(APP_SRC))toast('index.html をコピーしました');},
  srcShow:()=>{UI.showSrc=!UI.showSrc;renderTab3();}
@@ -1493,6 +1737,9 @@ document.addEventListener('input',e=>{
  const t=e.target;
  if(t.id==='chatIn'){C.inputVal=t.value;return;}
  if(t.id==='avName'){if(!S.avatar)S.avatar=Object.assign({},DEFAULT_AVATAR);S.avatar.name=t.value.trim()||'ゆうしゃ';save();const b=document.querySelector('.cc-stage b');if(b)b.textContent=S.avatar.name;renderHero();return;}
+ if(t.dataset.prof){if(!S.profile)S.profile=Object.assign({},DEFAULT_PROFILE);S.profile[t.dataset.prof]=t.value;save();return;}
+ if(t.dataset.hist){R[t.dataset.hist]=t.value;updateHistCoach();return;}
+ if(t.id==='aiImp'){UI.aiImp=t.value;return;}
  if(t.dataset.bind){draft[t.dataset.bind]=t.value;if(t.dataset.bind==='issue'||t.dataset.bind==='action')autoClassify();updateForm();return;}
  if(t.id==='q'){UI.q=t.value;renderList();return;}
  if(t.id==='imp'){UI.imp=t.value;return;}
@@ -1501,6 +1748,8 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{
  const t=e.target;
  if(t.dataset.bc!==undefined){draft.comps[+t.dataset.bc]=t.value;draft.manual=true;updateForm();return;}
+ if(t.dataset.hbc!==undefined){R.comps[+t.dataset.hbc]=t.value;R.manual=true;updateHistCoach();return;}
+ if(t.id==='hBiz'){R.bizMode=t.checked;updateHistCoach();return;}
  if(t.id==='fc'){UI.fc=t.value;renderList();return;}
  if(t.id==='internal'){S.set.internal=t.checked;save();renderAll();toast(t.checked?'社内共有モード：評価向けUI・無音に切り替えました':'通常モード（RPG表示）に戻しました');return;}
  if(t.id==='impFile'&&t.files&&t.files[0]){const r=new FileReader();r.onload=()=>importData(String(r.result||''));r.onerror=()=>{UI.msg={t:'ファイルを読み込めませんでした。',c:'err'};renderTab3();};r.readAsText(t.files[0]);}
